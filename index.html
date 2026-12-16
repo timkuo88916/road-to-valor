@@ -519,13 +519,13 @@
       <!-- Difficulty Selector -->
       <div class="mb-3.5 bg-black/45 p-2.5 sm:p-3 rounded-xl border border-slate-700/80">
         <div class="flex flex-wrap items-center justify-between mb-1.5 px-1 gap-1">
-          <span class="text-xs text-slate-300 font-bold">1. 選擇敵軍 AI 指揮官難度（全難度統一 1.2x 公平補給）</span>
+          <span class="text-xs text-slate-300 font-bold">1. 選擇敵軍 AI 指揮官難度（普通／困難為 1.2x 公平補給，簡單 AI 補給較少）</span>
           <span id="start-diff-status" class="text-xs font-bold text-sky-300">目前選擇：🟡 普通</span>
         </div>
         <div id="start-diff-group" class="grid grid-cols-3 gap-2">
           <button type="button" data-diff="easy" class="diff-btn py-1.5 px-2 rounded-lg border border-slate-600 bg-slate-800/90 text-slate-300 text-xs sm:text-sm font-bold transition-all flex flex-col items-center">
             <span>🟢 簡單</span>
-            <span class="text-[10px] font-mono-tech opacity-85">1.2x補給 · 思考 3.8s</span>
+            <span class="text-[10px] font-mono-tech opacity-85">AI補給0.90倍 · 思考 4.3s</span>
           </button>
           <button type="button" data-diff="normal" class="diff-btn active py-1.5 px-2 rounded-lg border border-slate-600 bg-slate-800/90 text-slate-300 text-xs sm:text-sm font-bold transition-all flex flex-col items-center">
             <span>🟡 普通</span>
@@ -906,9 +906,9 @@ const FACTION_INFO = {
   },
   roc: {
     id: 'roc', coalition: 'allies', flag: '🇹🇼', shortName: '國軍', name: '中華民國國軍', badgeColor: 'sky',
-    skillName: '雷霆 2000', skillIcon: '🚀', skillCd: 27, skillTargetType: 'point',
-    skillTargetLabel: '指定半徑 8.5 區域轟炸 + 8s 裝甲增益',
-    skillDesc: '雷霆 2000 十四發火箭洗地，半徑 8.5 內步兵 145 傷、戰車 70 傷、塔 45 傷；同時全軍主力戰車移速和裝填快 20%，持續 8 秒——炸完正好衝鋒。'
+    skillName: '雷霆 2000', skillIcon: '🚀', skillCd: 26, skillTargetType: 'point',
+    skillTargetLabel: '指定半徑 8.5 區域轟炸 + 9s 裝甲增益',
+    skillDesc: '雷霆 2000 十四發火箭洗地，半徑 8.5 內步兵 155 傷、戰車 78 傷、塔 50 傷；同時全軍主力戰車移速和裝填快 22%，持續 9 秒——炸完正好衝鋒。'
   },
   eu: {
     id: 'eu', coalition: 'allies', flag: '🇪🇺', shortName: '歐軍', name: '歐洲聯合軍', badgeColor: 'indigo',
@@ -1040,64 +1040,64 @@ const UNIT_DEFS = {
   // ==========================================================================
   roc_mech_inf: {
     id: 'roc_mech_inf', faction: 'roc', name: '機步旅戰鬥班', cost: 1, count: 5, category: 'infantry',
-    roleBadge: '4步槍+1紅隼', hp: 100, speed: 7.8, radius: 0.86,
+    roleBadge: '4步槍+1紅隼', hp: 106, speed: 7.8, radius: 0.86,
     mixedComponents: ['roc_t91', 'roc_t91', 'roc_t91', 'roc_t91', 'roc_kestrel'],
-    range: 15, reload: 1.45, dmgInf: 28, dmgTank: 1, dmgBldg: 1,
-    desc: '1 費 5 個人，國軍的招牌便宜大碗。4 名 T91 步槍兵（對步 28）加 1 名紅隼火箭兵（對坦 165 傷），打坦克不含糊，打步兵直接秒。血薄是薄了點，但這個價錢還要什麼自行車。'
+    range: 15, reload: 1.45, dmgInf: 29, dmgTank: 1, dmgBldg: 1,
+    desc: '1 費 5 個人，國軍的招牌便宜大碗。4 名 T91 步槍兵（106 血、對步 29）加 1 名紅隼火箭兵（對坦 172 傷），打坦克不含糊，打步兵直接秒。便宜又耐打，守線推線都靠他們。'
   },
   roc_t91: {
     id: 'roc_t91', faction: 'roc', name: '國軍步兵(T91)', cost: 1, count: 1, category: 'infantry',
     roleBadge: 'T91步槍', classTag: '', classColorHex: '#0284c7',
-    hp: 100, speed: 7.8, radius: 0.85, range: 15, reload: 1.45,
-    dmgInf: 28, dmgTank: 1, dmgBldg: 1, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    hp: 106, speed: 7.8, radius: 0.85, range: 15, reload: 1.45,
+    dmgInf: 29, dmgTank: 1, dmgBldg: 1, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'rifle'
   },
   roc_kestrel: {
     id: 'roc_kestrel', faction: 'roc', name: '機步兵(紅隼)', cost: 1, count: 1, category: 'infantry',
     roleBadge: '紅隼火箭', classTag: '紅隼', classColorHex: '#fb923c',
-    hp: 100, speed: 7.8, radius: 0.88, range: 16, reload: 3.9,
-    dmgInf: 220, dmgTank: 165, dmgBldg: 105, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    hp: 106, speed: 7.8, radius: 0.88, range: 16, reload: 3.75,
+    dmgInf: 220, dmgTank: 172, dmgBldg: 105, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'tank_artillery', weaponType: 'missile', projectileKey: 'kestrel'
   },
   cm34: {
     id: 'cm34', faction: 'roc', name: 'CM-34 雲豹', cost: 2, count: 1, category: 'vehicle',
-    roleBadge: '運兵機砲車', hp: 400, speed: 8.0, radius: 1.85, range: 18, reload: 0.75,
-    dmgInf: 50, dmgTank: 16, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '運兵機砲車', hp: 435, speed: 8.0, radius: 1.85, range: 18, reload: 0.75,
+    dmgInf: 53, dmgTank: 16, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
-    spawnsInfantryId: 'roc_t91', spawnInterval: 4.6, maxSpawnCount: 3,
-    desc: '雲豹跑得快（移速 8.0），30mm 機砲對步 50 傷，清兵一流，被掃到的步兵整片被壓制趴下。還會邊打邊下車——每 4.6 秒放 1 名 T91 步兵下來助陣，最多 3 名。2 費買一台車送三個兵，賺爛。'
+    spawnsInfantryId: 'roc_t91', spawnInterval: 4.3, maxSpawnCount: 3,
+    desc: '雲豹跑得快（移速 8.0），435 血、30mm 機砲對步 53 傷，清兵一流，被掃到的步兵整片被壓制趴下。還會邊打邊下車——每 4.3 秒放 1 名 T91 步兵下來助陣，最多 3 名。國軍沒有火砲，清人海就靠他。'
   },
   cm11: {
     id: 'cm11', faction: 'roc', name: 'CM-11 勇虎戰車', cost: 3, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '遠程ERA戰車', hp: 520, speed: 5.0, radius: 2.0, range: 22, reload: 2.95,
-    dmgInf: 0, dmgTank: 210, dmgBldg: 190, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '遠程ERA戰車', hp: 555, speed: 5.0, radius: 2.0, range: 22, reload: 2.95,
+    dmgInf: 0, dmgTank: 216, dmgBldg: 190, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'cannon', lightEraCharges: 1,
     coaxMG: { name: '.50 M2重機槍', range: 24, reload: 0.85, dmgInf: 20, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, color: '#38bdf8' },
-    desc: '勇虎是老車了，但射程 22、裝填 2.95 秒，打得比誰都勤快，主砲對坦 210 傷。輕型 ERA 能擋一發飛彈或把砲擊減半，別小看這台老將。'
+    desc: '勇虎是老車了，但 555 血、射程 22、裝填 2.95 秒，打得比誰都勤快，主砲對坦 216 傷。輕型 ERA 能擋一發飛彈或把砲擊減半，別小看這台老將。'
   },
   m60a3_tts: {
     id: 'm60a3_tts', faction: 'roc', name: 'M60A3 TTS', cost: 2, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '低費支援坦', hp: 500, speed: 4.8, radius: 2.05, range: 19, reload: 3.3,
-    dmgInf: 0, dmgTank: 185, dmgBldg: 170, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '低費支援坦', hp: 530, speed: 4.8, radius: 2.05, range: 19, reload: 3.2,
+    dmgInf: 0, dmgTank: 192, dmgBldg: 170, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'cannon',
     coaxMG: { name: '.50 M2重機槍', range: 24, reload: 0.85, dmgInf: 20, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, color: '#38bdf8' },
-    desc: '2 費就能上場的主力戰車，500 血、主砲對坦 185 傷、裝填 3.3 秒。單挑不強，但跟勇虎一起一台接一台推出來，就是國軍最愛的低費鋼鐵洪流。'
+    desc: '2 費就能上場的主力戰車，530 血、主砲對坦 192 傷、裝填 3.2 秒。單挑不強，但跟勇虎一起一台接一台推出來，就是國軍最愛的低費鋼鐵洪流。'
   },
   tow2b_humvee: {
     id: 'tow2b_humvee', faction: 'roc', name: '拖式 2B 悍馬', cost: 2, count: 1, category: 'vehicle',
-    roleBadge: '頂攻坦殲車', hp: 240, speed: 8.8, radius: 1.6, range: 21, reload: 4.4,
-    dmgInf: 0, dmgTank: 215, dmgBldg: 145, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '頂攻坦殲車', hp: 270, speed: 8.8, radius: 1.6, range: 21, reload: 4.2,
+    dmgInf: 0, dmgTank: 222, dmgBldg: 145, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'tank_artillery', weaponType: 'top_attack', projectileKey: 'tow2b',
-    desc: '悍馬車頂一具拖式 2B，跑得快（移速 8.8）打得狠，頂攻彈頭 215 傷無視 APS。血只有 240，射完就跑，千萬別停下來跟人對槍。'
+    desc: '悍馬車頂一具拖式 2B，跑得快（移速 8.8）打得狠，頂攻彈頭 222 傷、裝填 4.2 秒，無視 APS。270 血稍微耐打一點，但射完還是要跑，千萬別停下來跟人對槍。'
   },
   m1a2t: {
     id: 'm1a2t', faction: 'roc', name: 'M1A2T 銳捷戰車', cost: 6, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '國軍裝甲王牌', hp: 920, speed: 4.4, radius: 2.45, range: 24, reload: 5.4,
-    dmgInf: 0, dmgTank: 310, dmgBldg: 280, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '國軍裝甲王牌', hp: 960, speed: 4.4, radius: 2.45, range: 24, reload: 5.2,
+    dmgInf: 0, dmgTank: 318, dmgBldg: 280, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon',
     coaxMG: { name: '.50 M2重機槍', range: 24, reload: 0.85, dmgInf: 20, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, color: '#facc15' },
-    desc: '國軍的王牌，920 血、120mm 主砲對坦 310 傷，車頂 .50 機槍負責趕步兵。沒有花俏的防護系統，就是硬、就是痛，推線時站在最前面就對了。'
+    desc: '國軍的王牌，960 血、120mm 主砲對坦 318 傷、裝填 5.2 秒，車頂 .50 機槍負責趕步兵。沒有花俏的防護系統，就是硬、就是痛，推線時站在最前面就對了。'
   },
 
   // ==========================================================================
@@ -1391,10 +1391,10 @@ const FACTION_DECKS = {
 
 const DIFFICULTY_CONFIG = {
   easy: {
-    label: '簡單', badge: '🟢 簡單', enemySupplyMult: 1.0, aiThinkInterval: 3.8, skillExtraDelay: 18,
-    flankDropChance: 0.12, smartCounterChance: 0.25, initialDelay: 3.5,
-    summaryText: '1.2x補給 · 思考 3.8s',
-    detailText: '簡單難度：AI 與玩家同為 1.2x 公平補給（1.2/秒）、每 3.8 秒決策一次、指揮官技能額外延遲 +18 秒。'
+    label: '簡單', badge: '🟢 簡單', enemySupplyMult: 0.90, aiThinkInterval: 4.3, skillExtraDelay: 20,
+    flankDropChance: 0.08, smartCounterChance: 0.25, initialDelay: 4.5,
+    summaryText: 'AI補給0.90倍 · 思考 4.3s',
+    detailText: '簡單難度：AI 補給只有玩家的 0.90 倍（約 1.08/秒）、每 4.3 秒決策一次、開局晚 4.5 秒出兵、指揮官技能額外延遲 +20 秒，先熟悉操作再挑戰普通。'
   },
   normal: {
     label: '普通', badge: '🟡 普通', enemySupplyMult: 1.0, aiThinkInterval: 2.7, skillExtraDelay: 10,
@@ -2101,7 +2101,7 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
       if (side === 'player') { sfx.playRicochet(); showToast('🚫 禁止轟炸敵軍主堡！'); }
       return false;
     }
-    setCooldown(27);
+    setCooldown(26);
     for (let i = 0; i < 14; i++) {
       const angle = Math.random() * Math.PI * 2;
       const dist = Math.sqrt(Math.random()) * 8.5;
@@ -2109,15 +2109,15 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
       const ry = Math.max(5, Math.min(95, fy + Math.sin(angle) * dist));
       state.delayedStrikes.push({
         type: 'thunder2000_rocket', side, x: rx, y: ry, delay: i * 0.12,
-        radius: 4.0, infDmg: 145, tankDmg: 70, towerDmg: 45
+        radius: 4.0, infDmg: 155, tankDmg: 78, towerDmg: 50
       });
     }
     for (const u of state.units) {
       if (u.side === side && u.hp > 0 && u.def.category === 'tank') {
-        u.hornBuffTimer = 8.0;
+        u.hornBuffTimer = 9.0;
       }
     }
-    if (side === 'player') showToast('🚀 雷霆 2000 對指定位置完成轟炸！我方戰車移速與裝填速度 +20%，持續 8 秒！');
+    if (side === 'player') showToast('🚀 雷霆 2000 對指定位置完成轟炸！我方戰車移速與裝填速度 +22%，持續 9 秒！');
     return true;
   }
 
@@ -2856,8 +2856,10 @@ function updateEnemyAI(dt) {
   state.aiTimer = diffCfg.aiThinkInterval * (0.94 + Math.random() * 0.12);
   // Anti-horde reaction: under heavy infantry pressure (or supply near cap),
   // decide again sooner so counter units actually get deployed in time.
-  if (laneThreat.playerInf >= 5) state.aiTimer = Math.min(state.aiTimer, 1.0);
-  else if (state.enemyManpower >= 8) state.aiTimer = Math.min(state.aiTimer, 1.5);
+  const reactFloor = state.difficulty === 'easy' ? 2.1 : 1.0;
+  const capFloor = state.difficulty === 'easy' ? 2.7 : 1.5;
+  if (laneThreat.playerInf >= 5) state.aiTimer = Math.min(state.aiTimer, reactFloor);
+  else if (state.enemyManpower >= 8) state.aiTimer = Math.min(state.aiTimer, capFloor);
 }
 
 // ============================================================================
@@ -2942,8 +2944,8 @@ function update(rawDt) {
 
     if (unit.suppressionTimer > 0) unit.suppressionTimer = Math.max(0, unit.suppressionTimer - dt);
     const suppressed = unit.def.category === 'infantry' && unit.suppressionTimer > 0;
-    const reloadMult = (unit.hornBuffTimer > 0 ? 1.2 : 1.0) * (suppressed ? 0.65 : 1.0);
-    const speedMult = unit.immobilizeTimer > 0 ? 0 : (unit.hornBuffTimer > 0 ? 1.2 : 1.0) * (suppressed ? 0.7 : 1.0);
+    const reloadMult = (unit.hornBuffTimer > 0 ? 1.22 : 1.0) * (suppressed ? 0.65 : 1.0);
+    const speedMult = unit.immobilizeTimer > 0 ? 0 : (unit.hornBuffTimer > 0 ? 1.22 : 1.0) * (suppressed ? 0.7 : 1.0);
 
     // IFV Infantry Dismount Spawner
     if (unit.def.spawnsInfantryId && unit.spawnedCount < unit.def.maxSpawnCount) {
