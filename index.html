@@ -1182,22 +1182,22 @@ const UNIT_DEFS = {
   // ==========================================================================
   rus_motor_rifle: {
     id: 'rus_motor_rifle', faction: 'rus', name: '摩步旅突擊班', cost: 1, count: 6, category: 'infantry',
-    roleBadge: '5AK+1RPG7', hp: 80, speed: 7.8, radius: 0.84,
+    roleBadge: '5AK+1RPG7', hp: 75, speed: 7.8, radius: 0.84,
     mixedComponents: ['rus_ak12', 'rus_ak12', 'rus_ak12', 'rus_ak12', 'rus_ak12', 'rus_rpg7'],
     range: 14.5, reload: 1.4, dmgInf: 22, dmgTank: 1, dmgBldg: 1,
-    desc: '1 費 6 個人，俄軍的量大管飽。5 名 AK-12 步槍兵加 1 名 RPG-7（對坦 140 傷、對步 280 傷帶濺射），單兵素質普通，勝在人多勢眾。'
+    desc: '1 費 6 個人，俄軍的量大管飽。5 名 AK-12 步槍兵加 1 名 RPG-7（對坦 140 傷、對步 280 傷帶濺射、裝填 4.3 秒），單兵 75 血、素質普通，勝在人多勢眾。'
   },
   rus_ak12: {
     id: 'rus_ak12', faction: 'rus', name: '俄軍兵(AK-12)', cost: 1, count: 1, category: 'infantry',
     roleBadge: 'AK-12步槍', classTag: '', classColorHex: '#dc2626',
-    hp: 80, speed: 7.8, radius: 0.82, range: 14.5, reload: 1.4,
+    hp: 75, speed: 7.8, radius: 0.82, range: 14.5, reload: 1.4,
     dmgInf: 22, dmgTank: 1, dmgBldg: 1, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'rifle'
   },
   rus_rpg7: {
     id: 'rus_rpg7', faction: 'rus', name: '俄軍兵(RPG-7)', cost: 1, count: 1, category: 'infantry',
     roleBadge: 'RPG-7火箭', classTag: 'RPG', classColorHex: '#f97316',
-    hp: 80, speed: 7.8, radius: 0.86, range: 15.5, reload: 3.9,
+    hp: 75, speed: 7.8, radius: 0.86, range: 15.5, reload: 4.3,
     dmgInf: 280, dmgTank: 140, dmgBldg: 80, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'tank_artillery', weaponType: 'missile', projectileKey: 'rpg7',
     infSplashRadius: 3.0, infSplashDamage: 35
