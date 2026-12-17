@@ -965,12 +965,12 @@ const UNIT_DEFS = {
   // 1. 🇺🇸 USA (美國武裝部隊)
   // ==========================================================================
   us_rangers: {
-    id: 'us_rangers', faction: 'usa', name: '陸軍遊騎兵班', cost: 2, count: 4, category: 'infantry',
-    roleBadge: '防彈背心·3步槍+1AT4', hp: 160, speed: 7.8, radius: 0.92,
+    id: 'us_rangers', faction: 'usa', name: '陸軍遊騎兵班', cost: 2, count: 5, category: 'infantry',
+    roleBadge: '防彈背心·4步槍+1AT4', hp: 160, speed: 7.8, radius: 0.92,
     bodyArmor: 0.30,
-    mixedComponents: ['us_m7_rifle', 'us_m7_rifle', 'us_m7_rifle', 'us_at4_soldier'],
+    mixedComponents: ['us_m7_rifle', 'us_m7_rifle', 'us_m7_rifle', 'us_m7_rifle', 'us_at4_soldier'],
     range: 16, reload: 1.4, dmgInf: 40, dmgTank: 1, dmgBldg: 1,
-    desc: '可由美軍全球投送直接空降前線（落地整備 1.0 秒）。美軍唯一的 2 費步兵班，貴是貴了點，但人家穿防彈背心——步兵和砲火打在身上先打七折。3 名 M7 步槍兵（對步 40，步槍打裝甲和塔只有 1 傷）壓陣，1 名 AT-4 專盯坦克，一發 167 傷，打步兵更是直接送走還帶濺射。'
+    desc: '可由美軍全球投送直接空降前線（落地整備 1.0 秒）。美軍唯一的 2 費步兵班，貴是貴了點，但人家穿防彈背心——步兵和砲火打在身上先打七折。4 名 M7 步槍兵（對步 40，步槍打裝甲和塔只有 1 傷）壓陣，1 名 AT-4 專盯坦克，一發 167 傷，打步兵更是直接送走還帶濺射。'
   },
   us_m7_rifle: {
     id: 'us_m7_rifle', faction: 'usa', name: '遊騎兵(M7)', cost: 2, count: 1, category: 'infantry',
@@ -1001,7 +1001,7 @@ const UNIT_DEFS = {
   m2a4_bradley: {
     id: 'm2a4_bradley', faction: 'usa', name: 'M2A4 布雷德利', cost: 3, count: 1, category: 'vehicle',
     roleBadge: '鏈砲+拖式', hp: 580, speed: 6.2, radius: 2.0, range: 19, reload: 0.72,
-    dmgInf: 54, dmgTank: 25, dmgBldg: 30, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 54, dmgTank: 25, dmgBldg: 27, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     secondaryWeapons: [{
@@ -1062,7 +1062,7 @@ const UNIT_DEFS = {
   cm34: {
     id: 'cm34', faction: 'roc', name: 'CM-34 雲豹', cost: 2, count: 1, category: 'vehicle',
     roleBadge: '運兵機砲車', hp: 418, speed: 8.0, radius: 1.85, range: 18, reload: 0.68,
-    dmgInf: 57, dmgTank: 16, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 57, dmgTank: 16, dmgBldg: 16, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     spawnsInfantryId: 'roc_t91', spawnInterval: 4.3, maxSpawnCount: 3,
@@ -1145,7 +1145,7 @@ const UNIT_DEFS = {
   gepard_aa: {
     id: 'gepard_aa', faction: 'eu', name: '獵豹防空車', cost: 3, count: 1, category: 'vehicle',
     roleBadge: '全飛彈/無人機攔截', hp: 365, speed: 6.5, radius: 1.9, range: 19, reload: 0.6,
-    dmgInf: 46, dmgTank: 15, dmgBldg: 20, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 46, dmgTank: 15, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     aaRadarRange: 15, aaRadarCooldown: 3.2, interceptsAllMissiles: true,
@@ -1154,7 +1154,7 @@ const UNIT_DEFS = {
   cv9040: {
     id: 'cv9040', faction: 'eu', name: 'CV9040 步戰車', cost: 4, count: 1, category: 'vehicle',
     roleBadge: '裝甲維修+運兵', hp: 550, speed: 5.8, radius: 2.0, range: 19, reload: 1.0,
-    dmgInf: 59, dmgTank: 45, dmgBldg: 40, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 59, dmgTank: 45, dmgBldg: 36, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     healRadius: 10, healAmount: 45, healInterval: 2.0, escortsArmor: true,
@@ -1205,7 +1205,7 @@ const UNIT_DEFS = {
   bmp3: {
     id: 'bmp3', faction: 'rus', name: 'BMP-3 步兵戰車', cost: 3, count: 1, category: 'vehicle',
     roleBadge: '雙砲+運兵', hp: 630, speed: 6.4, radius: 1.95, range: 18, reload: 0.55,
-    dmgInf: 54, dmgTank: 14, dmgBldg: 20, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 54, dmgTank: 14, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     secondaryWeapons: [{
@@ -1278,7 +1278,7 @@ const UNIT_DEFS = {
   zbd04a: {
     id: 'zbd04a', faction: 'pla', name: 'ZBD-04A 履帶步戰', cost: 4, count: 1, category: 'vehicle',
     roleBadge: '雙武器+運兵', hp: 540, speed: 5.8, radius: 2.05, range: 18.5, reload: 0.64,
-    dmgInf: 48, dmgTank: 16, dmgBldg: 22, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 48, dmgTank: 16, dmgBldg: 20, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     secondaryWeapons: [{
@@ -1366,11 +1366,12 @@ const UNIT_DEFS = {
   },
   dprk_sof: {
     id: 'dprk_sof', faction: 'dprk', name: '朝鮮特戰滲透隊', cost: 2, count: 3, category: 'infantry',
-    roleBadge: '3人精銳拆塔', classTag: '特戰', classColorHex: '#f43f5e',
-    hp: 155, speed: 9.8, radius: 0.92, range: 4.5, reload: 1.4,
+    roleBadge: '3人精銳拆塔·免疫壓制', classTag: '特戰', classColorHex: '#f43f5e',
+    hp: 185, speed: 9.8, radius: 0.92, range: 4.5, reload: 1.15,
+    immuneSuppression: true,
     dmgInf: 72, dmgTank: 72, dmgBldg: 115, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
-    priority: 'bldg_artillery', weaponType: 'melee',
-    desc: '全場跑最快的步兵（移速 9.8），155 血、3 個人專門繞後拆砲拆塔，對塔一刀 115 傷。正面打不過人，但你一不注意，火砲和塔就沒了。'
+    priority: 'armor_bldg_first', weaponType: 'melee',
+    desc: '全場跑最快的步兵（移速 9.8），185 血、3 個人專門繞後拆砲拆塔，對塔一刀 115 傷，裝填 1.15 秒。優先攻擊坦克、裝甲車、火砲與防禦塔，沒裝甲目標才打步兵；受過嚴格訓練，步戰車機砲壓制對他們完全無效。正面打不過人海，但你一不注意，火砲和塔就沒了。'
   },
   chonma2: {
     id: 'chonma2', faction: 'dprk', name: '天馬-2 (M2020)', cost: 6, count: 1, category: 'tank', isMBT: true,
@@ -2511,7 +2512,7 @@ function canWeaponTarget(wSpec, target, isStructure) {
 
 function getTargetPriorityTier(priorityMode, target, isStructure) {
   if (isStructure) {
-    return priorityMode === 'bldg_artillery' ? 1 : 3;
+    return (priorityMode === 'bldg_artillery' || priorityMode === 'armor_bldg_first') ? 1 : 3;
   }
   const def = target.def;
   if (priorityMode === 'infantry_first') {
@@ -2527,6 +2528,10 @@ function getTargetPriorityTier(priorityMode, target, isStructure) {
   }
   if (priorityMode === 'bldg_artillery') {
     if (def.category === 'artillery') return 1;
+    return 2;
+  }
+  if (priorityMode === 'armor_bldg_first') {
+    if (def.category === 'tank' || def.category === 'vehicle' || def.category === 'artillery') return 1;
     return 2;
   }
   return 1;
@@ -3050,7 +3055,7 @@ function update(rawDt) {
     }
 
     if (unit.suppressionTimer > 0) unit.suppressionTimer = Math.max(0, unit.suppressionTimer - dt);
-    const suppressed = unit.def.category === 'infantry' && unit.suppressionTimer > 0;
+    const suppressed = unit.def.category === 'infantry' && !unit.def.immuneSuppression && unit.suppressionTimer > 0;
     const reloadMult = (unit.hornBuffTimer > 0 ? 1.22 : 1.0) * (suppressed ? 0.65 : 1.0);
     const speedMult = unit.immobilizeTimer > 0 ? 0 : (unit.hornBuffTimer > 0 ? 1.22 : 1.0) * (suppressed ? 0.7 : 1.0);
 
@@ -3499,7 +3504,7 @@ function update(rawDt) {
         if (hitInfantry && p.suppressInfantry) {
           state.effects.push({ type: 'suppression_ring', x: p.targetX, y: p.targetY, radius: 5.5, timer: 0.35, maxTimer: 0.35 });
           for (const u of state.units) {
-            if (u.side === enemySide && u.hp > 0 && u.def.category === 'infantry') {
+            if (u.side === enemySide && u.hp > 0 && u.def.category === 'infantry' && !u.def.immuneSuppression) {
               if (Math.hypot(u.x - p.targetX, u.y - p.targetY) <= 5.5 + u.def.radius) {
                 u.suppressionTimer = Math.max(u.suppressionTimer || 0, 2.0);
               }
@@ -4824,7 +4829,7 @@ function buildCodexModal(filter = 'all') {
       <div>• <strong>前線空降規則</strong>：擊毀敵方防禦塔解鎖的「前線空降區」<strong>僅限部署步兵班組</strong>；所有戰車、步戰車與自走砲皆須從後方防禦塔或主堡出擊。<strong>例外：美軍「全球投送」</strong>——開局即開放兩路前線投送圈（中線偏己方），美軍步兵與布雷德利步戰車可直接投送前線，落地需整備（步兵 1.0 秒／布雷德利 1.5 秒，期間無法移動與開火）；美軍坦克與火砲仍須從後方出擊。</div>
       <div>• <strong>主戰坦克主砲與車載機槍分工</strong>：所有主戰坦克（MBT）主砲<strong>不再浪費砲彈射擊步兵</strong>，專注對決敵軍裝甲與防禦建築；近戰反步兵與防空攔截則由<strong>車載同軸 / 遙控 / 高射防空機槍</strong>（射程 22~27、射速 0.4s~1.0s）負責，現在清步兵明顯比以前有感！</div>
       <div>• <strong>APS 主動防禦 vs 頂攻飛彈 vs 獵豹防空車</strong>：戰車 APS 可攔截標槍與拖式 2B 以外的一般反坦飛彈、FPV 無人機與 100mm 低壓砲；<strong>標槍與拖式 2B 頂攻彈頭</strong>可無視所有戰車 APS（標槍更無視 10% 複合裝甲減傷），僅<strong>歐軍獵豹防空車</strong>雷達（每 3.2s 攔一發）可攔截包含頂攻飛彈在內的「所有敵方飛彈」與無人機！</div>
-      <div>• <strong>步兵戰車「壓制」</strong>：布雷德利、雲豹、獵豹、CV9040、BMP-3、ZBD-04A 的機砲打中步兵時，會連同半徑 5.5 內的敵方步兵一起壓制——被壓制的步兵頭上會出現橘色箭頭，<strong>開火速度降低 35%、移動速度降低 30%，持續 2 秒</strong>（持續被掃射就一直刷新，不疊加）。只對步兵有效，載具不受影響。人海被機砲掃過會慢下來，但不再是完全趴著挨打。</div>
+      <div>• <strong>步兵戰車「壓制」</strong>：布雷德利、雲豹、獵豹、CV9040、BMP-3、ZBD-04A 的機砲打中步兵時，會連同半徑 5.5 內的敵方步兵一起壓制——被壓制的步兵頭上會出現橘色箭頭，<strong>開火速度降低 35%、移動速度降低 30%，持續 2 秒</strong>（持續被掃射就一直刷新，不疊加）。只對步兵有效，載具不受影響，朝鮮特戰滲透隊免疫壓制。人海被機砲掃過會慢下來，但不再是完全趴著挨打。</div>
       <div>• <strong>FPV 無人機規則</strong>：歐軍 FPV 無人機組場內最多同時存在 4 名操作員，<strong>每人放飛 3 次（一組共 6 架）</strong>後自動轉為 HK416 步槍兵推進；FPV 自殺無人機<strong>優先攻擊坦克與火砲</strong>（其次步戰車，最後才打步兵），對坦 95 傷並使戰車<strong>停止移動 1.2 秒（可疊加）</strong>，對步 82 傷＋半徑 3.0、55 傷擴散，且<strong>不會攻擊敵軍主堡</strong>。</div>
     </div>
     ${keysToRender.map(k => renderFactionSection(k)).join('')}
