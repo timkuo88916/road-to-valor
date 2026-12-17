@@ -970,7 +970,7 @@ const UNIT_DEFS = {
     bodyArmor: 0.30,
     mixedComponents: ['us_m7_rifle', 'us_m7_rifle', 'us_m7_rifle', 'us_at4_soldier'],
     range: 16, reload: 1.4, dmgInf: 40, dmgTank: 1, dmgBldg: 1,
-    desc: '可由美軍全球投送直接空降前線（落地整備 1.0 秒）。美軍唯一的 2 費步兵班，貴是貴了點，但人家穿防彈背心——步兵和砲火打在身上先打七折。3 名 M7 步槍兵（對步 40，步槍打裝甲和塔只有 1 傷）壓陣，1 名 AT-4 專盯坦克，一發 190 傷，打步兵更是直接送走還帶濺射。'
+    desc: '可由美軍全球投送直接空降前線（落地整備 1.0 秒）。美軍唯一的 2 費步兵班，貴是貴了點，但人家穿防彈背心——步兵和砲火打在身上先打七折。3 名 M7 步槍兵（對步 40，步槍打裝甲和塔只有 1 傷）壓陣，1 名 AT-4 專盯坦克，一發 167 傷，打步兵更是直接送走還帶濺射。'
   },
   us_m7_rifle: {
     id: 'us_m7_rifle', faction: 'usa', name: '遊騎兵(M7)', cost: 2, count: 1, category: 'infantry',
@@ -985,7 +985,7 @@ const UNIT_DEFS = {
     roleBadge: 'AT-4火箭·防彈背心', classTag: 'AT4', classColorHex: '#f97316',
     hp: 160, speed: 7.8, radius: 0.92, range: 17, reload: 3.6,
     bodyArmor: 0.30,
-    dmgInf: 9999, dmgTank: 190, dmgBldg: 120, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 9999, dmgTank: 167, dmgBldg: 98, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'tank_artillery', weaponType: 'missile', projectileKey: 'at4',
     infSplashRadius: 3.0, infSplashDamage: 40
   },
@@ -1000,8 +1000,8 @@ const UNIT_DEFS = {
   },
   m2a4_bradley: {
     id: 'm2a4_bradley', faction: 'usa', name: 'M2A4 布雷德利', cost: 3, count: 1, category: 'vehicle',
-    roleBadge: '鏈砲+拖式', hp: 580, speed: 6.2, radius: 2.0, range: 19, reload: 0.8,
-    dmgInf: 50, dmgTank: 25, dmgBldg: 30, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '鏈砲+拖式', hp: 580, speed: 6.2, radius: 2.0, range: 19, reload: 0.72,
+    dmgInf: 54, dmgTank: 25, dmgBldg: 30, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     secondaryWeapons: [{
@@ -1009,7 +1009,7 @@ const UNIT_DEFS = {
       dmgInf: 0, dmgTank: 210, dmgBldg: 150, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
       weaponType: 'missile', projectileKey: 'tow'
     }],
-    desc: '可由美軍全球投送直接空降前線（落地整備 1.5 秒）。25mm 鏈砲掃步兵像割草（對步 50 傷），打中的步兵連同周遭半徑 5.5 的同袍一起被壓制 2 秒，射速和移速都被拖慢，冷卻一好還能補一發拖式飛彈（對坦 210 傷）。580 血、只要 3 費，是美軍中盤最穩的萬用牌，缺點就是拖式會被 APS 攔下來。'
+    desc: '可由美軍全球投送直接空降前線（落地整備 1.5 秒）。25mm 鏈砲掃步兵像割草（對步 54 傷、裝填 0.72 秒），打中的步兵連同周遭半徑 5.5 的同袍一起被壓制 2 秒，射速和移速都被拖慢，冷卻一好還能補一發拖式飛彈（對坦 210 傷）。580 血、只要 3 費，是美軍中盤最穩的萬用牌，缺點就是拖式會被 APS 攔下來。'
   },
   m109a7: {
     id: 'm109a7', faction: 'usa', name: 'M109A7 帕拉丁', cost: 4, count: 1, category: 'artillery',
@@ -1043,7 +1043,7 @@ const UNIT_DEFS = {
     roleBadge: '4步槍+1紅隼', hp: 106, speed: 7.8, radius: 0.86,
     mixedComponents: ['roc_t91', 'roc_t91', 'roc_t91', 'roc_t91', 'roc_kestrel'],
     range: 15, reload: 1.45, dmgInf: 29, dmgTank: 1, dmgBldg: 1,
-    desc: '1 費 5 個人，國軍的招牌便宜大碗。4 名 T91 步槍兵（106 血、對步 29）加 1 名紅隼火箭兵（對坦 151 傷），打坦克不含糊，打步兵直接秒。便宜又耐打，守線推線都靠他們。'
+    desc: '1 費 5 個人，國軍的招牌便宜大碗。4 名 T91 步槍兵（106 血、對步 29）加 1 名紅隼火箭兵（對坦 133 傷），打坦克不含糊，打步兵直接秒。便宜又耐打，守線推線都靠他們。'
   },
   roc_t91: {
     id: 'roc_t91', faction: 'roc', name: '國軍步兵(T91)', cost: 1, count: 1, category: 'infantry',
@@ -1056,17 +1056,17 @@ const UNIT_DEFS = {
     id: 'roc_kestrel', faction: 'roc', name: '機步兵(紅隼)', cost: 1, count: 1, category: 'infantry',
     roleBadge: '紅隼火箭', classTag: '紅隼', classColorHex: '#fb923c',
     hp: 106, speed: 7.8, radius: 0.88, range: 16, reload: 3.75,
-    dmgInf: 220, dmgTank: 151, dmgBldg: 105, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 220, dmgTank: 133, dmgBldg: 86, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'tank_artillery', weaponType: 'missile', projectileKey: 'kestrel'
   },
   cm34: {
     id: 'cm34', faction: 'roc', name: 'CM-34 雲豹', cost: 2, count: 1, category: 'vehicle',
-    roleBadge: '運兵機砲車', hp: 435, speed: 8.0, radius: 1.85, range: 18, reload: 0.75,
-    dmgInf: 53, dmgTank: 16, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '運兵機砲車', hp: 435, speed: 8.0, radius: 1.85, range: 18, reload: 0.68,
+    dmgInf: 57, dmgTank: 16, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     spawnsInfantryId: 'roc_t91', spawnInterval: 4.3, maxSpawnCount: 3,
-    desc: '雲豹跑得快（移速 8.0），435 血、30mm 機砲對步 53 傷，清兵一流，被掃到的步兵整片被壓制趴下。還會邊打邊下車——每 4.3 秒放 1 名 T91 步兵下來助陣，最多 3 名。國軍沒有火砲，清人海就靠他。'
+    desc: '雲豹跑得快（移速 8.0），435 血、30mm 機砲對步 57 傷、裝填 0.68 秒，清兵一流，被掃到的步兵整片被壓制趴下。還會邊打邊下車——每 4.3 秒放 1 名 T91 步兵下來助陣，最多 3 名。國軍沒有火砲，清人海就靠他。'
   },
   cm11: {
     id: 'cm11', faction: 'roc', name: 'CM-11 勇虎戰車', cost: 3, count: 1, category: 'tank', isMBT: true,
@@ -1108,7 +1108,7 @@ const UNIT_DEFS = {
     roleBadge: '4步槍+1阿克隆', hp: 85, speed: 7.8, radius: 0.86,
     mixedComponents: ['eu_hk416', 'eu_hk416', 'eu_hk416', 'eu_hk416', 'eu_akeron'],
     range: 15.5, reload: 1.4, dmgInf: 24, dmgTank: 1, dmgBldg: 1,
-    desc: '1 費 5 人快反部隊，HK416 步槍兵火力比同行高一截，阿克隆飛彈兵對坦 150 傷，打步兵還帶半徑 4.5 的 45 傷濺射——人海戰術遇到他會很傷。'
+    desc: '1 費 5 人快反部隊，HK416 步槍兵火力比同行高一截，阿克隆飛彈兵對坦 132 傷，打步兵還帶半徑 4.5 的 45 傷濺射——人海戰術遇到他會很傷。'
   },
   eu_hk416: {
     id: 'eu_hk416', faction: 'eu', name: '歐盟兵(HK416)', cost: 1, count: 1, category: 'infantry',
@@ -1121,7 +1121,7 @@ const UNIT_DEFS = {
     id: 'eu_akeron', faction: 'eu', name: '歐盟兵(阿克隆)', cost: 1, count: 1, category: 'infantry',
     roleBadge: '阿克隆飛彈', classTag: '阿克隆', classColorHex: '#38bdf8',
     hp: 85, speed: 7.8, radius: 0.88, range: 17, reload: 4.1,
-    dmgInf: 220, dmgTank: 150, dmgBldg: 105, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 220, dmgTank: 132, dmgBldg: 86, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'tank_artillery', weaponType: 'missile', projectileKey: 'akeron',
     infSplashRadius: 4.5, infSplashDamage: 45
   },
@@ -1153,13 +1153,13 @@ const UNIT_DEFS = {
   },
   cv9040: {
     id: 'cv9040', faction: 'eu', name: 'CV9040 步戰車', cost: 4, count: 1, category: 'vehicle',
-    roleBadge: '裝甲維修+運兵', hp: 550, speed: 5.8, radius: 2.0, range: 19, reload: 1.1,
-    dmgInf: 55, dmgTank: 45, dmgBldg: 40, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '裝甲維修+運兵', hp: 550, speed: 5.8, radius: 2.0, range: 19, reload: 1.0,
+    dmgInf: 59, dmgTank: 45, dmgBldg: 40, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     healRadius: 10, healAmount: 45, healInterval: 2.0, escortsArmor: true,
     spawnsInfantryId: 'eu_hk416', spawnInterval: 6.5, maxSpawnCount: 4,
-    desc: '歐軍的奶媽車：40mm 機砲對步 55 傷，被打中的步兵整片被壓制。會自己貼著坦克走，每 2 秒幫半徑 10 內的載具回 45 血，還每 6.5 秒下車 1 名步兵（上限 4 名）。不治療步兵，別把他當醫療兵用。'
+    desc: '歐軍的奶媽車：40mm 機砲對步 59 傷、裝填 1.0 秒，被打中的步兵整片被壓制。會自己貼著坦克走，每 2 秒幫半徑 10 內的載具回 45 血，還每 6.5 秒下車 1 名步兵（上限 4 名）。不治療步兵，別把他當醫療兵用。'
   },
   caesar_155: {
     id: 'caesar_155', faction: 'eu', name: '凱撒 155mm 自走砲', cost: 4, count: 1, category: 'artillery',
@@ -1185,7 +1185,7 @@ const UNIT_DEFS = {
     roleBadge: '5AK+1RPG7', hp: 75, speed: 7.8, radius: 0.84,
     mixedComponents: ['rus_ak12', 'rus_ak12', 'rus_ak12', 'rus_ak12', 'rus_ak12', 'rus_rpg7'],
     range: 14.5, reload: 1.4, dmgInf: 22, dmgTank: 1, dmgBldg: 1,
-    desc: '1 費 6 個人，俄軍的量大管飽。5 名 AK-12 步槍兵加 1 名 RPG-7（對坦 123 傷、對步 280 傷帶濺射、裝填 4.3 秒），單兵 75 血、素質普通，勝在人多勢眾。'
+    desc: '1 費 6 個人，俄軍的量大管飽。5 名 AK-12 步槍兵加 1 名 RPG-7（對坦 108 傷、對步 280 傷帶濺射、裝填 4.3 秒），單兵 75 血、素質普通，勝在人多勢眾。'
   },
   rus_ak12: {
     id: 'rus_ak12', faction: 'rus', name: '俄軍兵(AK-12)', cost: 1, count: 1, category: 'infantry',
@@ -1198,14 +1198,14 @@ const UNIT_DEFS = {
     id: 'rus_rpg7', faction: 'rus', name: '俄軍兵(RPG-7)', cost: 1, count: 1, category: 'infantry',
     roleBadge: 'RPG-7火箭', classTag: 'RPG', classColorHex: '#f97316',
     hp: 75, speed: 7.8, radius: 0.86, range: 15.5, reload: 4.3,
-    dmgInf: 280, dmgTank: 123, dmgBldg: 80, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 280, dmgTank: 108, dmgBldg: 66, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'tank_artillery', weaponType: 'missile', projectileKey: 'rpg7',
     infSplashRadius: 3.0, infSplashDamage: 35
   },
   bmp3: {
     id: 'bmp3', faction: 'rus', name: 'BMP-3 步兵戰車', cost: 3, count: 1, category: 'vehicle',
-    roleBadge: '雙砲+運兵', hp: 630, speed: 6.4, radius: 1.95, range: 18, reload: 0.6,
-    dmgInf: 50, dmgTank: 14, dmgBldg: 20, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '雙砲+運兵', hp: 630, speed: 6.4, radius: 1.95, range: 18, reload: 0.55,
+    dmgInf: 54, dmgTank: 14, dmgBldg: 20, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     secondaryWeapons: [{
@@ -1214,7 +1214,7 @@ const UNIT_DEFS = {
       weaponType: 'missile', projectileKey: 'bmp3_100mm', infSplashRadius: 3.5, infSplashDamage: 55
     }],
     spawnsInfantryId: 'rus_ak12', spawnInterval: 4.8, maxSpawnCount: 5,
-    desc: '一台車兩門砲：30mm 機砲對步 50 傷，掃到哪壓制到哪；100mm 低壓砲補刀（對坦 120 傷、對步 90 傷帶濺射），還每 4.8 秒下車 1 名步兵（最多 5 名）。630 血，3 費買到全套服務。'
+    desc: '一台車兩門砲：30mm 機砲對步 54 傷、裝填 0.55 秒，掃到哪壓制到哪；100mm 低壓砲補刀（對坦 120 傷、對步 90 傷帶濺射），還每 4.8 秒下車 1 名步兵（最多 5 名）。630 血，3 費買到全套服務。'
   },
   rus_kornet: {
     id: 'rus_kornet', faction: 'rus', name: '短號反坦克飛彈組', cost: 3, count: 2, category: 'infantry',
@@ -1259,7 +1259,7 @@ const UNIT_DEFS = {
     roleBadge: '4步槍+1紅箭12', hp: 102, speed: 7.8, radius: 0.86,
     mixedComponents: ['pla_qbz191', 'pla_qbz191', 'pla_qbz191', 'pla_qbz191', 'pla_hj12'],
     range: 15, reload: 1.45, dmgInf: 24, dmgTank: 1, dmgBldg: 1,
-    desc: '1 費 5 人合成步兵，102 血比同行厚一點。4 名 191 步槍兵加 1 名紅箭-12 飛彈兵（對坦 154 傷），便宜、耐打、反坦不弱，解放軍的標準開局。'
+    desc: '1 費 5 人合成步兵，102 血比同行厚一點。4 名 191 步槍兵加 1 名紅箭-12 飛彈兵（對坦 136 傷），便宜、耐打、反坦不弱，解放軍的標準開局。'
   },
   pla_qbz191: {
     id: 'pla_qbz191', faction: 'pla', name: '合成兵(191)', cost: 1, count: 1, category: 'infantry',
@@ -1272,13 +1272,13 @@ const UNIT_DEFS = {
     id: 'pla_hj12', faction: 'pla', name: '合成兵(紅箭12)', cost: 1, count: 1, category: 'infantry',
     roleBadge: '紅箭-12', classTag: '紅箭12', classColorHex: '#f59e0b',
     hp: 102, speed: 7.8, radius: 0.88, range: 16.5, reload: 4.1,
-    dmgInf: 450, dmgTank: 154, dmgBldg: 110, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 450, dmgTank: 136, dmgBldg: 90, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'tank_artillery', weaponType: 'missile', projectileKey: 'hj12'
   },
   zbd04a: {
     id: 'zbd04a', faction: 'pla', name: 'ZBD-04A 履帶步戰', cost: 4, count: 1, category: 'vehicle',
-    roleBadge: '雙武器+運兵', hp: 540, speed: 5.8, radius: 2.05, range: 18.5, reload: 0.7,
-    dmgInf: 45, dmgTank: 16, dmgBldg: 22, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '雙武器+運兵', hp: 540, speed: 5.8, radius: 2.05, range: 18.5, reload: 0.64,
+    dmgInf: 48, dmgTank: 16, dmgBldg: 22, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     secondaryWeapons: [{
@@ -1287,7 +1287,7 @@ const UNIT_DEFS = {
       weaponType: 'missile', projectileKey: 'zbd04_atgm'
     }],
     spawnsInfantryId: 'pla_qbz191', spawnInterval: 5.0, maxSpawnCount: 4,
-    desc: '540 血重裝步戰，30mm 機砲對步 45 傷帶壓制，再加砲射飛彈（對坦 160 傷）雙武器伺候，還每 5.0 秒下車 1 名步兵，最多 4 名。4 費的價格，給好給滿。'
+    desc: '540 血重裝步戰，30mm 機砲對步 48 傷、裝填 0.64 秒帶壓制，再加砲射飛彈（對坦 160 傷）雙武器伺候，還每 5.0 秒下車 1 名步兵，最多 4 名。4 費的價格，給好給滿。'
   },
   ztz15: {
     id: 'ztz15', faction: 'pla', name: 'ZTZ-15 輕型主戰', cost: 3, count: 1, category: 'tank', isLightTank: true,
