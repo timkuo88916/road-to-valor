@@ -561,7 +561,7 @@
               <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-blue-500/25 text-blue-300">防彈背心步兵 · 頂攻標槍</span>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-snug">
-              全球投送：開局即可把步兵與布雷德利投送到前線（落地整備1.0~1.5秒）；2費防彈背心遊騎兵、頂攻標槍、帕拉丁、SEPv3 與 AbramsX；技能「B-21 直向 7×24 轟炸」。
+              全球投送：開局即可把步兵與布雷德利投送到前線（落地整備0.6~1.0秒）；2費防彈背心遊騎兵、頂攻標槍、帕拉丁、SEPv3 與 AbramsX；技能「B-21 直向 7×24 轟炸」。
             </p>
           </button>
 
@@ -619,7 +619,7 @@
               <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300">8人人海 · 超視距谷山</span>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-snug">
-              1費6人衝鋒連、415血暴風虎、107火箭、40格谷山大砲、特戰滲透與天馬-2；技能「主體飽和砲擊」。
+              1費6人衝鋒連、415血暴風虎、107火箭、40格谷山大砲、自爆特戰（只打裝甲建築）與天馬-2；技能「主體飽和砲擊」。
             </p>
           </button>
         </div>
@@ -900,9 +900,9 @@ const COALITIONS = {
 const FACTION_INFO = {
   usa: {
     id: 'usa', coalition: 'allies', flag: '🇺🇸', shortName: '美軍', name: '美國武裝部隊', badgeColor: 'blue',
-    skillName: 'B-21 轟炸', skillIcon: '✈️', skillCd: 28, skillTargetType: 'point',
+    skillName: 'B-21 轟炸', skillIcon: '✈️', skillCd: 25, skillTargetType: 'point',
     skillTargetLabel: '直向帶狀空襲 (7×24)',
-    skillDesc: 'B-21 匿蹤轟炸機從天上畫一條 7×24 的走廊，4 枚 JDAM 依序落下：步兵直接蒸發，戰車火砲吃 120 傷，防禦塔吃 45 傷。主堡不給炸，別浪費在那裡。'
+    skillDesc: 'B-21 匿蹤轟炸機從天上畫一條 7×24 的走廊，4 枚 JDAM 依序落下：步兵直接蒸發，戰車火砲吃 120 傷，防禦塔吃 45 傷。冷卻只要 25 秒，是美軍補節奏的關鍵。主堡不給炸，別浪費在那裡。'
   },
   roc: {
     id: 'roc', coalition: 'allies', flag: '🇹🇼', shortName: '國軍', name: '中華民國國軍', badgeColor: 'sky',
@@ -970,7 +970,7 @@ const UNIT_DEFS = {
     bodyArmor: 0.30,
     mixedComponents: ['us_m7_rifle', 'us_m7_rifle', 'us_m7_rifle', 'us_m7_rifle', 'us_at4_soldier'],
     range: 16, reload: 1.4, dmgInf: 40, dmgTank: 1, dmgBldg: 1,
-    desc: '可由美軍全球投送直接空降前線（落地整備 1.0 秒）。美軍唯一的 2 費步兵班，貴是貴了點，但人家穿防彈背心——步兵和砲火打在身上先打七折。4 名 M7 步槍兵（對步 40，步槍打裝甲和塔只有 1 傷）壓陣，1 名 AT-4 專盯坦克，一發 167 傷，打步兵更是直接送走還帶濺射。'
+    desc: '可由美軍全球投送直接空降前線（落地整備 0.6 秒）。美軍唯一的 2 費步兵班，貴是貴了點，但人家穿防彈背心——步兵和砲火打在身上先打七折。4 名 M7 步槍兵（對步 40，步槍打裝甲和塔只有 1 傷）壓陣，1 名 AT-4 專盯坦克，一發 167 傷，打步兵更是直接送走還帶濺射。'
   },
   us_m7_rifle: {
     id: 'us_m7_rifle', faction: 'usa', name: '遊騎兵(M7)', cost: 2, count: 1, category: 'infantry',
@@ -1009,14 +1009,14 @@ const UNIT_DEFS = {
       dmgInf: 0, dmgTank: 210, dmgBldg: 150, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
       weaponType: 'missile', projectileKey: 'tow'
     }],
-    desc: '可由美軍全球投送直接空降前線（落地整備 1.5 秒）。25mm 鏈砲掃步兵像割草（對步 54 傷、裝填 0.72 秒），打中的步兵連同周遭半徑 5.5 的同袍一起被壓制 2 秒，射速和移速都被拖慢，冷卻一好還能補一發拖式飛彈（對坦 210 傷）。580 血、只要 3 費，是美軍中盤最穩的萬用牌，缺點就是拖式會被 APS 攔下來。'
+    desc: '可由美軍全球投送直接空降前線（落地整備 1.0 秒）。25mm 鏈砲掃步兵像割草（對步 54 傷、裝填 0.72 秒），打中的步兵連同周遭半徑 5.5 的同袍一起被壓制 2 秒，射速和移速都被拖慢，冷卻一好還能補一發拖式飛彈（對坦 210 傷）。580 血、只要 3 費，是美軍中盤最穩的萬用牌，缺點就是拖式會被 APS 攔下來。'
   },
   m109a7: {
     id: 'm109a7', faction: 'usa', name: 'M109A7 帕拉丁', cost: 4, count: 1, category: 'artillery',
     roleBadge: '精準自走砲', hp: 400, speed: 4.5, radius: 2.05, minRange: 6, range: 38, reload: 3.0,
-    dmgInf: 80, dmgTank: 72, dmgBldg: 72, splashRadius: 5.5, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    dmgInf: 80, dmgTank: 72, dmgBldg: 88, splashRadius: 5.5, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'artillery_shell',
-    desc: '帕拉丁不跟你拚射程拚裝填，3.0 秒一發，半徑 5.5 的高爆彈對步兵 80 傷、對裝甲 72 傷，整片一起吃。步兵海在他面前就是排隊領便當，記得別讓他被貼臉。'
+    desc: '帕拉丁不跟你拚射程拚裝填，3.0 秒一發，半徑 5.5 的高爆彈對步兵 80 傷、對裝甲 72 傷、對建築 88 傷，整片一起吃，拆塔也有一套。步兵海在他面前就是排隊領便當，記得別讓他被貼臉。'
   },
   m1a2_sepv3: {
     id: 'm1a2_sepv3', faction: 'usa', name: 'M1A2 SEPv3', cost: 6, count: 1, category: 'tank', isMBT: true,
@@ -1358,12 +1358,12 @@ const UNIT_DEFS = {
   },
   dprk_sof: {
     id: 'dprk_sof', faction: 'dprk', name: '朝鮮特戰滲透隊', cost: 2, count: 3, category: 'infantry',
-    roleBadge: '3人精銳拆塔·免疫壓制', classTag: '特戰', classColorHex: '#f43f5e',
-    hp: 185, speed: 9.8, radius: 0.92, range: 4.5, reload: 1.15,
-    immuneSuppression: true,
-    dmgInf: 72, dmgTank: 72, dmgBldg: 115, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '3人自爆拆甲·不打步兵·免疫壓制', classTag: '特戰', classColorHex: '#f43f5e',
+    hp: 340, speed: 10.2, radius: 0.92, range: 4.5, reload: 1.15,
+    immuneSuppression: true, suicide: true, suicideSplashRadius: 3.0, suicideSplashDamage: 80,
+    dmgInf: 0, dmgTank: 240, dmgBldg: 200, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'armor_bldg_first', weaponType: 'melee',
-    desc: '全場跑最快的步兵（移速 9.8），185 血、3 個人專門繞後拆砲拆塔，對塔一刀 115 傷，裝填 1.15 秒。優先攻擊坦克、裝甲車、火砲與防禦塔，沒裝甲目標才打步兵；受過嚴格訓練，步戰車機砲壓制對他們完全無效。正面打不過人海，但你一不注意，火砲和塔就沒了。'
+    desc: '自爆型滲透隊：340 血、移速 10.2 全場最快，3 個人各揹一包炸藥，只能攻擊一次——貼上目標就自爆陣亡。只打坦克、裝甲車、火砲與防禦塔／主堡（對裝甲 240 傷、對建築 200 傷，半徑 3.0 內其他裝甲再吃 80 傷濺射），完全不理步兵：不尋敵步兵、不對步兵自爆，場上只剩步兵就繼續往前找裝甲與建築。步戰車壓制對他們無效。血厚跑得快，但被步兵海圍住打死就什麼都沒了。'
   },
   chonma2: {
     id: 'chonma2', faction: 'dprk', name: '天馬-2 (M2020)', cost: 6, count: 1, category: 'tank', isMBT: true,
@@ -1940,7 +1940,7 @@ function showToast(msg) {
 // at forward zones just on their own side of midfield (y=56 player / y=44 enemy),
 // with a short deployment delay (cannot move or fire) after landing.
 const USA_FORWARD_Y = { player: 56, enemy: 44 };
-const USA_DEPLOY_DELAY = { infantry: 1.0, vehicle: 1.5 };
+const USA_DEPLOY_DELAY = { infantry: 0.6, vehicle: 1.0 };
 function isUsaForwardUnit(faction, unitId) {
   if (faction !== 'usa') return false;
   const d = UNIT_DEFS[unitId];
@@ -2127,7 +2127,7 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
       if (side === 'player') { sfx.playRicochet(); showToast('🚫 禁止轟炸敵軍主堡！'); }
       return false;
     }
-    setCooldown(28);
+    setCooldown(25);
     state.effects.push({ type: 'b21_flyby', side, x: fx, y: fy, timer: 1.3, maxTimer: 1.3 });
     const dir = side === 'player' ? 1 : -1;
     for (let i = 0; i < 4; i++) {
@@ -2716,6 +2716,27 @@ function fireWeaponFromUnit(unit, wSpec, targetInfo, isSecondary = false) {
 
   // Melee / Special Ops Satchel Charge
   if (wSpec.weaponType === 'melee') {
+    if (wSpec.suicide) {
+      // DPRK SOF suicide charge: one attack only, then the operator dies.
+      // Splash hits armored units only -- infantry is never targeted or splashed.
+      sfx.playExplosion(true);
+      const splashR = wSpec.suicideSplashRadius || 3.0;
+      state.effects.push({ type: 'explosion', x: unit.x, y: unit.y, radius: splashR * 1.2, timer: 0.45, maxTimer: 0.45 });
+      addFloatingText(unit.x, unit.y - 2.6, '💥 特戰自爆!', '#fb7185', 12);
+      if (isStructure) damageStructure(target, damage);
+      else damageUnit(target, damage, { weaponType: 'melee', attackerCategory: unit.def.category });
+      const enemySide = unit.side === 'player' ? 'enemy' : 'player';
+      for (const u of state.units) {
+        if (u === target || u.side !== enemySide || u.hp <= 0) continue;
+        const cat = u.def.category;
+        if (cat !== 'tank' && cat !== 'vehicle' && cat !== 'artillery') continue;
+        if (Math.hypot(u.x - unit.x, u.y - unit.y) <= splashR + u.def.radius) {
+          damageUnit(u, wSpec.suicideSplashDamage || 80, { weaponType: 'splash', attackerCategory: unit.def.category });
+        }
+      }
+      unit.hp = 0;
+      return;
+    }
     sfx.playExplosion(false);
     state.effects.push({ type: 'impact_spark', x: target.x, y: target.y, radius: 1.4, timer: 0.2, maxTimer: 0.2 });
     if (isStructure) damageStructure(target, damage);
@@ -3372,6 +3393,27 @@ function update(rawDt) {
           unit.angle = away;
           unit.x = Math.max(4, Math.min(96, unit.x + Math.cos(away) * unit.def.speed * speedMult * dt));
           unit.y = Math.max(6, Math.min(94, unit.y + Math.sin(away) * unit.def.speed * speedMult * dt));
+          continue;
+        }
+      }
+
+      // Suicide SOF hunt armor/artillery within 28 and ignore infantry entirely;
+      // with no armored prey nearby they fall through to the lane push toward buildings.
+      if (unit.def.suicide) {
+        const foeSide = unit.side === 'player' ? 'enemy' : 'player';
+        let prey = null, preyDist = Infinity;
+        for (const o of state.units) {
+          if (o.side !== foeSide || o.hp <= 0) continue;
+          const cat = o.def.category;
+          if (cat !== 'tank' && cat !== 'vehicle' && cat !== 'artillery') continue;
+          const d = Math.hypot(o.x - unit.x, o.y - unit.y);
+          if (d < preyDist) { preyDist = d; prey = o; }
+        }
+        if (prey && preyDist <= 28) {
+          const ang = Math.atan2(prey.y - unit.y, prey.x - unit.x);
+          unit.angle = ang; unit.turretAngle = ang;
+          unit.x += Math.cos(ang) * unit.def.speed * speedMult * dt;
+          unit.y += Math.sin(ang) * unit.def.speed * speedMult * dt;
           continue;
         }
       }
@@ -4741,6 +4783,9 @@ function getUnitCodexBadges(def) {
   if (def.suppressInfantry) {
     badges.push(`<span class="px-1.5 py-0.5 rounded bg-orange-950 text-orange-300 border border-orange-500/60">⬇️ 機砲壓制 (半徑5.5·射速-35%·移速-30%·2s)</span>`);
   }
+  if (def.suicide) {
+    badges.push(`<span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/60">💣 自爆·只打裝甲建築·不打步兵·免疫壓制</span>`);
+  }
   if (def.cookOffChance) {
     badges.push(`<span class="px-1.5 py-0.5 rounded bg-red-950 text-red-300 border border-red-500/60">💥 殉爆 ${Math.round(def.cookOffChance * 100)}%</span>`);
   }
@@ -4831,11 +4876,11 @@ function buildCodexModal(filter = 'all') {
       <div class="font-bold text-sky-300">📜 戰場核心規則與現代裝甲系統說明：</div>
       <div>• <strong>嚴格陣營壁壘與公平補給</strong>：新同盟國（🇺🇸美、🇹🇼台、🇪🇺歐）僅會對陣新軸心國（🇷🇺俄、🇨🇳中、🇰🇵朝）；所有難度皆為 <strong>1.2x 公平補給（1.2 點/秒）</strong>，一局 4 分鐘；防禦塔 950 血、單發 <strong>72 傷（附帶半徑 2.2、20 傷擴散，專清人海）</strong>，主堡 2300 血、單發 <strong>105 傷（附帶半徑 3.0、30 傷擴散）</strong>。</div>
       <div>• <strong>美軍防彈背心與 1 費步兵體系</strong>：美國陸軍遊騎兵班是全遊戲<strong>唯一 2 費基礎步兵</strong>（台、歐、俄、中、朝基礎步兵均為 1 費），且所有美軍步兵皆配備<strong>「防彈背心」（降低來自步兵與火砲的傷害 30%）</strong>。</div>
-      <div>• <strong>步槍打不穿裝甲</strong>：所有步兵步槍對<strong>坦克、運兵車／步兵戰車、火砲、防禦塔與主堡都只造成 1 點傷害</strong>。步兵要反載具、拆塔，靠的是班組裡的火箭筒／飛彈兵（標槍小組維持原傷害，其餘火箭筒小幅下修）；純步槍人海只能清步兵和吃火力，磨不掉載具與塔。朝鮮特戰隊是爆破拆塔定位，不受此限。</div>
-      <div>• <strong>前線空降規則</strong>：擊毀敵方防禦塔解鎖的「前線空降區」<strong>僅限部署步兵班組</strong>；所有戰車、步戰車與自走砲皆須從後方防禦塔或主堡出擊。<strong>例外：美軍「全球投送」</strong>——開局即開放兩路前線投送圈（中線偏己方），美軍步兵與布雷德利步戰車可直接投送前線，落地需整備（步兵 1.0 秒／布雷德利 1.5 秒，期間無法移動與開火）；美軍坦克與火砲仍須從後方出擊。</div>
+      <div>• <strong>步槍打不穿裝甲</strong>：所有步兵步槍對<strong>坦克、運兵車／步兵戰車、火砲、防禦塔與主堡都只造成 1 點傷害</strong>。步兵要反載具、拆塔，靠的是班組裡的火箭筒／飛彈兵（標槍小組維持原傷害，其餘火箭筒小幅下修）；純步槍人海只能清步兵和吃火力，磨不掉載具與塔。朝鮮特戰隊是自爆拆甲定位（340 血、只攻擊一次就陣亡，對裝甲 240 傷、對建築 200 傷），只打坦克、裝甲車、火砲與防禦塔／主堡，完全不攻擊步兵，也不受此限。</div>
+      <div>• <strong>前線空降規則</strong>：擊毀敵方防禦塔解鎖的「前線空降區」<strong>僅限部署步兵班組</strong>；所有戰車、步戰車與自走砲皆須從後方防禦塔或主堡出擊。<strong>例外：美軍「全球投送」</strong>——開局即開放兩路前線投送圈（中線偏己方），美軍步兵與布雷德利步戰車可直接投送前線，落地需整備（步兵 0.6 秒／布雷德利 1.0 秒，期間無法移動與開火）；美軍坦克與火砲仍須從後方出擊。</div>
       <div>• <strong>主戰坦克主砲與車載機槍分工</strong>：所有主戰坦克（MBT）主砲<strong>不再浪費砲彈射擊步兵</strong>，專注對決敵軍裝甲與防禦建築；近戰反步兵與防空攔截則由<strong>車載同軸 / 遙控 / 高射防空機槍</strong>（射程 22~27、射速 0.4s~1.0s）負責，現在清步兵明顯比以前有感！</div>
       <div>• <strong>APS 主動防禦 vs 頂攻飛彈 vs 獵豹防空車</strong>：戰車 APS 可攔截標槍與拖式 2B 以外的一般反坦飛彈、FPV 無人機與 100mm 低壓砲；<strong>標槍與拖式 2B 頂攻彈頭</strong>可無視所有戰車 APS（標槍更無視 10% 複合裝甲減傷），僅<strong>歐軍獵豹防空車</strong>雷達（每 3.2s 攔一發）可攔截包含頂攻飛彈在內的「所有敵方飛彈」與無人機！</div>
-      <div>• <strong>步兵戰車「壓制」</strong>：布雷德利、雲豹、獵豹、CV9040、BMP-3、ZBD-04A 的機砲打中步兵時，會連同半徑 5.5 內的敵方步兵一起壓制——被壓制的步兵頭上會出現橘色箭頭，<strong>開火速度降低 35%、移動速度降低 30%，持續 2 秒</strong>（持續被掃射就一直刷新，不疊加）。只對步兵有效，載具不受影響，朝鮮特戰滲透隊免疫壓制。人海被機砲掃過會慢下來，但不再是完全趴著挨打。</div>
+      <div>• <strong>步兵戰車「壓制」</strong>：布雷德利、雲豹、獵豹、CV9040、BMP-3、ZBD-04A 的機砲打中步兵時，會連同半徑 5.5 內的敵方步兵一起壓制——被壓制的步兵頭上會出現橘色箭頭，<strong>開火速度降低 35%、移動速度降低 30%，持續 2 秒</strong>（持續被掃射就一直刷新，不疊加）。只對步兵有效，載具不受影響，朝鮮特戰滲透隊免疫壓制（自爆型，只打裝甲與建築、不打步兵）。人海被機砲掃過會慢下來，但不再是完全趴著挨打。</div>
       <div>• <strong>FPV 無人機規則</strong>：歐軍 FPV 無人機組場內最多同時存在 4 名操作員，<strong>每人放飛 3 次（一組共 6 架）</strong>後自動轉為 HK416 步槍兵推進；FPV 自殺無人機<strong>優先攻擊坦克與火砲</strong>（其次步戰車，最後才打步兵），對坦 95 傷並使戰車<strong>停止移動 1.2 秒（可疊加）</strong>，對步 82 傷＋半徑 3.0、55 傷擴散，且<strong>不會攻擊敵軍主堡</strong>。</div>
     </div>
     ${keysToRender.map(k => renderFactionSection(k)).join('')}
