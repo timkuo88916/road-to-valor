@@ -609,7 +609,7 @@
               <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300">重裝合成旅 · 雷射壓制</span>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-snug">
-              1費紅箭-12 合成步兵、ZBD-04A、3費高速APS輕坦 ZTZ-15、PLZ-05、5.0s裝填 ZTZ-99A 與 100式；技能「後勤保障部隊（CD 42s）」。
+              1費紅箭-12 合成步兵、ZBD-04A、3費高速APS輕坦 ZTZ-15、PLZ-05、5.0s裝填 ZTZ-99A 與 7費100式；技能「後勤保障部隊（CD 36s，坦克進攻步兵守家）」。
             </p>
           </button>
 
@@ -924,9 +924,9 @@ const FACTION_INFO = {
   },
   pla: {
     id: 'pla', coalition: 'axis', flag: '🇨🇳', shortName: '解放軍', name: '中國人民解放軍', badgeColor: 'amber',
-    skillName: '後勤保障部隊', skillIcon: '🚛', skillCd: 42, skillTargetType: 'instant',
-    skillTargetLabel: '即時施放 · 耗 5 補給 · 依防禦塔存亡分三檔增援（CD 42s 全場最久）',
-    skillDesc: '後勤保障部隊一次補齊兩路：雙塔健在時，左右各一台 15 式輕坦加一組合成步兵守塔；一側塔被摧毀，該側改補一台 96A（99A 全面削弱版、無複合減傷），另一側維持 15 式；雙塔全毀，改召喚兩台 96A 加左右各一組合成步兵。召喚單位駐守防線不主動推進、落地整備 1.0~2.5 秒，冷卻 42 秒全場最久、施放耗 5 點補給，越劣勢越強。各軍大招開局都要先等一次冷卻讀條才能施放。'
+    skillName: '後勤保障部隊', skillIcon: '🚛', skillCd: 36, skillTargetType: 'instant',
+    skillTargetLabel: '即時施放 · 耗 4 補給 · 坦克進攻+步兵守家（CD 36s 全場最久）',
+    skillDesc: '後勤保障部隊一次補齊兩路：左右各一台 15 式輕坦主動往前進攻，左右各一組合成步兵駐守防線守家。哪一側防禦塔被摧毀，該側改在防禦塔原址直接召喚 15 式與合成步兵一起往前反攻；雙塔全毀就兩路都在塔址召喚反攻。落地整備 1.0~1.5 秒，冷卻 36 秒全場最久、施放耗 4 點補給。各軍大招開局都要先等一次冷卻讀條才能施放。'
   },
   dprk: {
     id: 'dprk', coalition: 'axis', flag: '🇰🇵', shortName: '朝軍', name: '朝鮮人民軍', badgeColor: 'rose',
@@ -949,7 +949,7 @@ const MBT_IDS = new Set([
   'cm11', 'm60a3_tts', 'm1a2t',
   'leopard2a8',
   't72b3m', 't90m',
-  'ztz99a', 'ztz96a', 'type100',
+  'ztz99a', 'type100',
   'pokpung_ho', 'chonma2'
 ]);
 
@@ -1144,37 +1144,37 @@ const UNIT_DEFS = {
   },
   gepard_aa: {
     id: 'gepard_aa', faction: 'eu', name: '獵豹防空車', cost: 3, count: 1, category: 'vehicle',
-    roleBadge: '全飛彈/無人機攔截', hp: 365, speed: 6.5, radius: 1.9, range: 19, reload: 0.6,
-    dmgInf: 46, dmgTank: 15, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '全飛彈/無人機攔截', hp: 400, speed: 6.5, radius: 1.9, range: 19, reload: 0.6,
+    dmgInf: 50, dmgTank: 18, dmgBldg: 18, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     aaRadarRange: 15, aaRadarCooldown: 3.2, interceptsAllMissiles: true,
-    desc: '雙管 35mm 防空車，掃步兵 46 傷一發接一發，機砲壓制讓整片步兵抬不起頭，雷達每 3.2 秒還能攔下半徑 15 內一發飛彈或無人機——連標槍、拖式 2B 這種頂攻彈都攔得住，全場獨一份。'
+    desc: '雙管 35mm 防空車，掃步兵 50 傷一發接一發，機砲壓制讓整片步兵抬不起頭，雷達每 3.2 秒還能攔下半徑 15 內一發飛彈或無人機——連標槍、拖式 2B 這種頂攻彈都攔得住，全場獨一份。'
   },
   cv9040: {
     id: 'cv9040', faction: 'eu', name: 'CV9040 步戰車', cost: 4, count: 1, category: 'vehicle',
-    roleBadge: '裝甲維修+運兵', hp: 550, speed: 5.8, radius: 2.0, range: 19, reload: 1.0,
-    dmgInf: 59, dmgTank: 45, dmgBldg: 36, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '裝甲維修+運兵', hp: 600, speed: 5.8, radius: 2.0, range: 19, reload: 1.0,
+    dmgInf: 64, dmgTank: 50, dmgBldg: 36, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'autocannon',
     suppressInfantry: true,
     healRadius: 10, healAmount: 45, healInterval: 2.0, escortsArmor: true,
     spawnsInfantryId: 'eu_hk416', spawnInterval: 6.5, maxSpawnCount: 4,
-    desc: '歐軍的奶媽車：40mm 機砲對步 59 傷、裝填 1.0 秒，被打中的步兵整片被壓制。會自己貼著坦克走，每 2 秒幫半徑 10 內的載具回 45 血，還每 6.5 秒下車 1 名步兵（上限 4 名）。不治療步兵，別把他當醫療兵用。'
+    desc: '歐軍的奶媽車：40mm 機砲對步 64 傷、裝填 1.0 秒，被打中的步兵整片被壓制。會自己貼著坦克走，每 2 秒幫半徑 10 內的載具回 45 血，還每 6.5 秒下車 1 名步兵（上限 4 名）。不治療步兵，別把他當醫療兵用。'
   },
   caesar_155: {
     id: 'caesar_155', faction: 'eu', name: '凱撒 155mm 自走砲', cost: 4, count: 1, category: 'artillery',
-    roleBadge: '打帶跑自走砲', hp: 290, speed: 6.8, radius: 1.95, minRange: 6, range: 40, reload: 3.8,
-    dmgInf: 68, dmgTank: 60, dmgBldg: 60, splashRadius: 5.2, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '打帶跑自走砲', hp: 330, speed: 6.8, radius: 1.95, minRange: 6, range: 40, reload: 3.8,
+    dmgInf: 74, dmgTank: 66, dmgBldg: 66, splashRadius: 5.2, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'artillery_shell', shootAndScoot: true,
-    desc: '輪型自走砲，射程 40 打得遠，砲彈對步兵 68 傷、半徑 5.2，開完砲還會自己往側後方挪 3 格躲反砲兵。血只有 290，被抓到就是一發的事，位置要藏好。'
+    desc: '輪型自走砲，射程 40 打得遠，砲彈對步兵 74 傷、半徑 5.2，開完砲還會自己往側後方挪 3 格躲反砲兵。血只有 330，被抓到就是一發的事，位置要藏好。'
   },
   leopard2a8: {
     id: 'leopard2a8', faction: 'eu', name: '豹 2A8 主戰坦克', cost: 7, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '3.8s極速雙APS', hp: 880, speed: 4.5, radius: 2.45, range: 24, reload: 3.8,
-    dmgInf: 0, dmgTank: 265, dmgBldg: 245, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '3.8s極速雙APS', hp: 950, speed: 4.5, radius: 2.45, range: 24, reload: 3.8,
+    dmgInf: 0, dmgTank: 285, dmgBldg: 260, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon', apsCharges: 2,
     coaxMG: { name: '7.62公釐 MG3防空機槍', range: 22, reload: 0.4, dmgInf: 12, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.10, color: '#818cf8' },
-    desc: '歐洲頂級主戰，880 血、裝填 3.8 秒是重坦裡最快的（豹 2 裝填本來就快），主砲對坦 265 傷，雙 APS 護體，MG3 機槍還能抽空打無人機。貴，但物有所值。'
+    desc: '歐洲頂級主戰，950 血、裝填 3.8 秒是重坦裡最快的（豹 2 裝填本來就快），主砲對坦 285 傷，雙 APS 護體，MG3 機槍還能抽空打無人機。貴，但物有所值。'
   },
 
   // ==========================================================================
@@ -1312,21 +1312,13 @@ const UNIT_DEFS = {
     coaxMG: { name: 'QJC-88式 12.7毫米防空機槍', range: 24, reload: 0.85, dmgInf: 22, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.05, color: '#fbbf24' },
     desc: '900 血、6 費重裝主力，複合裝甲減傷 10%，還有雷射壓制——誰鎖定他，誰的射速就被拖慢 25%。主砲對坦 290 傷，站在那裡就是一堵牆。'
   },
-  ztz96a: {
-    id: 'ztz96a', faction: 'pla', name: 'ZTZ-96A 主戰坦克', cost: 5, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '後勤保障召喚·99A削弱版', hp: 640, speed: 4.6, radius: 2.4, range: 23, reload: 5.8,
-    dmgInf: 0, dmgTank: 220, dmgBldg: 195, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
-    priority: 'mbt_artillery', weaponType: 'heavy_cannon',
-    coaxMG: { name: 'QJC-88式 12.7毫米防空機槍', range: 24, reload: 0.85, dmgInf: 20, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.05, color: '#fbbf24' },
-    desc: '技能「後勤保障部隊」在防禦塔被摧毀後專屬召喚，買不到。99A 的全面削弱版：640 血、主砲對坦 220 傷、裝填 5.8 秒，沒有複合裝甲減傷、也沒有雷射壓制。便宜耐打，專門守塔。'
-  },
   type100: {
-    id: 'type100', faction: 'pla', name: '100式次世代戰車', cost: 6, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '全維度重裝王牌', hp: 1020, speed: 5.2, radius: 2.6, range: 24, reload: 5.0,
-    dmgInf: 0, dmgTank: 285, dmgBldg: 265, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    id: 'type100', faction: 'pla', name: '100式次世代戰車', cost: 7, count: 1, category: 'tank', isMBT: true,
+    roleBadge: '全維度重裝王牌', hp: 1100, speed: 5.2, radius: 2.6, range: 24, reload: 4.8,
+    dmgInf: 0, dmgTank: 310, dmgBldg: 285, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon', apsCharges: 2, eraCharges: 1, compositeArmor: 0.10,
     coaxMG: { name: 'QJC-88式 12.7毫米防空機槍', range: 24, reload: 0.85, dmgInf: 22, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.05, color: '#f59e0b' },
-    desc: '6 費次世代王牌，1020 血、雙 APS、重型 ERA、複合減傷全配齊，主砲對坦 285 傷裝填還只要 5.0 秒。解放軍的門面，存夠錢就推他出去。'
+    desc: '7 費次世代王牌，1100 血、雙 APS、重型 ERA、複合減傷全配齊，主砲對坦 310 傷裝填還只要 4.8 秒。解放軍的門面，存夠錢就推他出去。'
   },
 
   // ==========================================================================
@@ -1375,7 +1367,7 @@ const UNIT_DEFS = {
   },
   chonma2: {
     id: 'chonma2', faction: 'dprk', name: '天馬-2 (M2020)', cost: 6, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '飛彈箱/KPV防空/APS', hp: 715, speed: 4.8, radius: 2.4, range: 22, reload: 4.5,
+    roleBadge: '飛彈箱/KPV防空/APS', hp: 800, speed: 4.8, radius: 2.4, range: 22, reload: 4.5,
     dmgInf: 0, dmgTank: 255, dmgBldg: 235, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon', apsCharges: 1,
     cookOffChance: 0.08, cookOffRadius: 4.0, cookOffDamage: 110,
@@ -1385,7 +1377,7 @@ const UNIT_DEFS = {
       dmgInf: 0, dmgTank: 180, dmgBldg: 120, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
       weaponType: 'missile', projectileKey: 'bulsae'
     }],
-    desc: '715 血朝鮮王牌，主砲對坦 255 傷裝填 4.5 秒，背上還掛一箱火鳥反坦飛彈（180 傷），KPV 重機槍打步兵又防空。殉爆機率 8%，老規矩。'
+    desc: '800 血朝鮮王牌，主砲對坦 255 傷裝填 4.5 秒，背上還掛一箱火鳥反坦飛彈（180 傷），KPV 重機槍打步兵又防空。殉爆機率 8%，老規矩。'
   }
 };
 
@@ -1823,7 +1815,7 @@ function getUnitIconEmoji(id) {
     roc_mech_inf: '🪖', cm34: '🐆', cm11: '🐯', m60a3_tts: '🔰', tow2b_humvee: '🚙', m1a2t: '🎖️',
     eu_qrf: '🪖', eu_fpv_team: '🎮', fpv_drone: '🛸', gepard_aa: '📡', cv9040: '➕', caesar_155: '🚚', leopard2a8: '🦁',
     rus_motor_rifle: '🪖', bmp3: '🚐', rus_kornet: '🚀', t72b3m: '⚙️', tos1a: '🔥', t90m: '🐻',
-    pla_synth_inf: '🪖', zbd04a: '🚜', ztz15: '⚡', plz05: '💥', ztz99a: '🔦', ztz96a: '🛡️', type100: '🐉',
+    pla_synth_inf: '🪖', zbd04a: '🚜', ztz15: '⚡', plz05: '💥', ztz99a: '🔦', type100: '🐉',
     dprk_charge: '🚩', pokpung_ho: '⛈️', rocket_107: '🧨', koksan_170: '🔭', dprk_sof: '🥷', chonma2: '🐎'
   };
   return map[id] || '⚔️';
@@ -2222,39 +2214,40 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
     return true;
   }
 
-  // 5. 🇨🇳 PLA: Logistics Support Battalion (instant, CD 42s longest; tier scales with lost towers)
+  // 5. 🇨🇳 PLA: Logistics Support Battalion (instant, CD 36s longest; tanks attack, infantry guard)
   if (faction === 'pla') {
     const mpKey = side === 'player' ? 'playerManpower' : 'enemyManpower';
-    if (state[mpKey] < 5) {
-      if (side === 'player') showToast('⚡ 後勤保障部隊需要 5 點戰術補給！');
+    if (state[mpKey] < 4) {
+      if (side === 'player') showToast('⚡ 後勤保障部隊需要 4 點戰術補給！');
       return false;
     }
-    state[mpKey] -= 5;
-    setCooldown(42);
+    state[mpKey] -= 4;
+    setCooldown(36);
     sfx.playDeploy();
-    const guardY = side === 'player' ? 78 : 22;    // tanks guarding towers/HQ, defensive
-    const infY = side === 'player' ? 72 : 28;
+    const tankY = side === 'player' ? 70 : 30;   // attacking tanks start behind guard line, push forward
+    const infY = side === 'player' ? 72 : 28;    // guard infantry hold the home line
+    const towerY = side === 'player' ? 84 : 16;  // destroyed-tower spawn point
     const towerAlive = lane => state.structures.some(st => st.side === side && st.type === 'tower' && st.lane === lane && !st.destroyed);
     const leftAlive = towerAlive('left'), rightAlive = towerAlive('right');
     const lost = (leftAlive ? 0 : 1) + (rightAlive ? 0 : 1);
-    if (lost === 2) {
-      // Last line: two 96A + one 1-cost synth infantry squad per lane.
-      spawnSquadOrUnit(side, 'pla', 'ztz96a', LANE_X.left, guardY, 'left', null, { deployTimer: 2.5, guard: true });
-      spawnSquadOrUnit(side, 'pla', 'ztz96a', LANE_X.right, guardY, 'right', null, { deployTimer: 2.5, guard: true });
-      spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X.left, infY, 'left', null, { deployTimer: 1.0, guard: true });
-      spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X.right, infY, 'right', null, { deployTimer: 1.0, guard: true });
-      if (side === 'player') showToast('🚛 後勤保障部隊（雙塔全毀）：兩台 96A 加左右各一組合成步兵，死守主堡！');
-    } else {
-      // Intact side gets a ZTZ-15; destroyed-tower side gets a 96A instead.
-      spawnSquadOrUnit(side, 'pla', leftAlive ? 'ztz15' : 'ztz96a', LANE_X.left, guardY, 'left', null, { deployTimer: 2.5, guard: true });
-      spawnSquadOrUnit(side, 'pla', rightAlive ? 'ztz15' : 'ztz96a', LANE_X.right, guardY, 'right', null, { deployTimer: 2.5, guard: true });
-      spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X.left, infY, 'left', null, { deployTimer: 1.0, guard: true });
-      spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X.right, infY, 'right', null, { deployTimer: 1.0, guard: true });
-      if (side === 'player') showToast(lost === 1
-        ? '🚛 後勤保障部隊：被毀塔一側補上 96A、另一側 15 式，左右合成步兵守線！'
-        : '🚛 後勤保障部隊：左右 15 式加合成步兵，補齊兩路防線！');
+    for (const lane of ['left', 'right']) {
+      const alive = lane === 'left' ? leftAlive : rightAlive;
+      if (alive) {
+        // Intact lane: ZTZ-15 attacks, synth infantry guards home.
+        spawnSquadOrUnit(side, 'pla', 'ztz15', LANE_X[lane], tankY, lane, null, { deployTimer: 1.5 });
+        spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X[lane], infY, lane, null, { deployTimer: 1.0, guard: true });
+      } else {
+        // Destroyed lane: ZTZ-15 + synth infantry spawn at the tower site and counterattack.
+        spawnSquadOrUnit(side, 'pla', 'ztz15', LANE_X[lane], towerY, lane, null, { deployTimer: 1.5 });
+        spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X[lane], towerY + (side === 'player' ? -4 : 4), lane, null, { deployTimer: 1.0 });
+      }
     }
-    state.effects.push({ type: 'emp_zone', x: 50, y: side === 'player' ? 74 : 26, radius: 16, timer: 0.8, maxTimer: 0.8 });
+    if (side === 'player') showToast(lost === 2
+      ? '🚛 後勤保障部隊（雙塔全毀）：左右塔址各召 15 式加合成步兵，全面反攻！'
+      : lost === 1
+        ? '🚛 後勤保障部隊：被毀塔一側在塔址召 15 式加步兵反攻，另一側坦克進攻、步兵守家！'
+        : '🚛 後勤保障部隊：左右 15 式主動進攻，合成步兵守家！');
+    state.effects.push({ type: 'emp_zone', x: 50, y: side === 'player' ? 70 : 30, radius: 16, timer: 0.8, maxTimer: 0.8 });
     return true;
   }
 
@@ -2561,9 +2554,22 @@ function findBestTargetForSpec(unit, wSpec) {
     }
   };
 
+  // FPV kamikaze drones must not waste themselves on infantry/structures they
+  // merely fly past while hunting armor: only detonate on infantry when no
+  // enemy armored unit remains, and on structures only when no units remain.
+  const isDrone = unit.def.category === 'drone';
+  let droneArmorAlive = false, droneInfAlive = false;
+  if (isDrone) {
+    for (const o of state.units) {
+      if (o.side !== enemySide || o.hp <= 0 || o.def.category === 'drone') continue;
+      if (o.def.category === 'infantry') droneInfAlive = true; else droneArmorAlive = true;
+    }
+  }
+
   for (const other of state.units) {
     if (other.side !== enemySide || other.hp <= 0) continue;
     if (!canWeaponTarget(wSpec, other, false)) continue;
+    if (isDrone && droneArmorAlive && other.def.category === 'infantry') continue;
 
     const dist = Math.hypot(other.x - unit.x, other.y - unit.y);
     if (dist > maxR + other.def.radius || dist < minR) continue;
@@ -2573,6 +2579,7 @@ function findBestTargetForSpec(unit, wSpec) {
   for (const struct of state.structures) {
     if (struct.side !== enemySide || struct.destroyed) continue;
     if (!canWeaponTarget(wSpec, struct, true)) continue;
+    if (isDrone && (droneArmorAlive || droneInfAlive)) continue;
 
     const dist = Math.hypot(struct.x - unit.x, struct.y - unit.y);
     if (dist > maxR + struct.radius || dist < minR) continue;
@@ -2816,7 +2823,7 @@ function updateEnemyAI(dt) {
       // Logistics: hold until a tower falls, under real pressure, or late game.
       const ownTowersLost = state.structures.filter(st => st.side === 'enemy' && st.type === 'tower' && st.destroyed).length;
       const playerUnits = state.units.filter(u => u.side === 'player' && u.hp > 0).length;
-      if (ownTowersLost > 0 || playerUnits >= 7 || state.matchTime <= 130) {
+      if (ownTowersLost > 0 || playerUnits >= 5 || state.matchTime <= 170) {
         if (executeCommanderSkill('enemy', faction, 50, 50)) {
           showToast(`⚠️ 敵軍發動戰略技能「${fInfo.skillName}」！`);
           state.aiTimer = diffCfg.aiThinkInterval;
@@ -4757,7 +4764,6 @@ function buildCodexModal(filter = 'all') {
     const isAllies = info.coalition === 'allies';
     const deck = [...FACTION_DECKS[fKey]];
     if (fKey === 'eu') deck.push('fpv_drone');
-    if (fKey === 'pla') deck.push('ztz96a');
 
     return `
       <div class="bg-slate-900/75 rounded-xl p-3 border ${isAllies ? 'border-sky-500/40' : 'border-rose-500/40'}">
