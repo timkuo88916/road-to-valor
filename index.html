@@ -561,7 +561,7 @@
               <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-blue-500/25 text-blue-300">防彈背心步兵 · 頂攻標槍</span>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-snug">
-              全球投送：開局即可把步兵與布雷德利投送到前線（落地整備0.6~1.0秒）；2費防彈背心遊騎兵、頂攻標槍、帕拉丁、SEPv3 與 AbramsX；技能「B-21 直向 7×24 轟炸」。
+              全球投送：開局即可把步兵與布雷德利投送到前線（落地整備0.6~1.0秒）；2費防彈背心遊騎兵、頂攻標槍、帕拉丁、SEPv3 與 AbramsX；技能「B-21 直向 10×24 轟炸」。
             </p>
           </button>
 
@@ -619,7 +619,7 @@
               <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300">8人人海 · 超視距谷山</span>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-snug">
-              1費6人衝鋒連、415血暴風虎、107火箭、40格谷山大砲、自爆特戰（只打裝甲建築）與天馬-2；技能「主體飽和砲擊」。
+              1費8人衝鋒連、500血暴風虎、107火箭、40格谷山大砲、自爆特戰（只打裝甲建築）與天馬-2；技能「主體飽和砲擊」。
             </p>
           </button>
         </div>
@@ -901,8 +901,8 @@ const FACTION_INFO = {
   usa: {
     id: 'usa', coalition: 'allies', flag: '🇺🇸', shortName: '美軍', name: '美國武裝部隊', badgeColor: 'blue',
     skillName: 'B-21 轟炸', skillIcon: '✈️', skillCd: 25, skillTargetType: 'point',
-    skillTargetLabel: '直向帶狀空襲 (7×24)',
-    skillDesc: 'B-21 匿蹤轟炸機從天上畫一條 7×24 的走廊，4 枚 JDAM 依序落下：步兵直接蒸發，戰車火砲吃 120 傷，防禦塔吃 45 傷。冷卻只要 25 秒，是美軍補節奏的關鍵。主堡不給炸，別浪費在那裡。'
+    skillTargetLabel: '直向帶狀空襲 (10×24)',
+    skillDesc: 'B-21 匿蹤轟炸機從天上畫一條 10×24 的走廊，4 枚 JDAM 依序落下：步兵直接蒸發，戰車火砲吃 110 傷，防禦塔吃 45 傷。走廊加寬，分布較散的敵人也罩得住。冷卻只要 25 秒，是美軍補節奏的關鍵。主堡不給炸，別浪費在那裡。'
   },
   roc: {
     id: 'roc', coalition: 'allies', flag: '🇹🇼', shortName: '國軍', name: '中華民國國軍', badgeColor: 'sky',
@@ -1325,21 +1325,21 @@ const UNIT_DEFS = {
   // 6. 🇰🇵 DPRK (朝鮮人民軍)
   // ==========================================================================
   dprk_charge: {
-    id: 'dprk_charge', faction: 'dprk', name: '人民軍衝鋒連', cost: 1, count: 6, category: 'infantry',
-    roleBadge: '6人狂潮連', classTag: '', classColorHex: '#e11d48',
+    id: 'dprk_charge', faction: 'dprk', name: '人民軍衝鋒連', cost: 1, count: 8, category: 'infantry',
+    roleBadge: '8人狂潮連', classTag: '', classColorHex: '#e11d48',
     hp: 50, speed: 7.9, radius: 0.76, range: 14, reload: 1.4,
     dmgInf: 16, dmgTank: 1, dmgBldg: 1, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'any', weaponType: 'rifle',
-    desc: '1 費 6 個人，全場最大編制！單兵只有 50 血，步槍打坦克、運兵車、火砲和塔都只有 1 傷——他們的工作是淹防線、吃砲火、清步兵，拆裝甲要靠暴風虎、天馬-2 和特戰隊。死了也不心疼。'
+    desc: '1 費 8 個人，全場最大編制！單兵只有 50 血，步槍打坦克、運兵車、火砲和塔都只有 1 傷——他們的工作是淹防線、吃砲火、清步兵，拆裝甲要靠暴風虎、天馬-2 和特戰隊。死了也不心疼。'
   },
   pokpung_ho: {
     id: 'pokpung_ho', faction: 'dprk', name: '暴風虎式戰車', cost: 2, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '2費量產/10%殉爆', hp: 440, speed: 6.0, radius: 1.85, range: 18.5, reload: 5.6,
+    roleBadge: '2費量產盾牌/10%殉爆', hp: 500, speed: 6.0, radius: 1.85, range: 18.5, reload: 5.6,
     dmgInf: 125, dmgTank: 135, dmgBldg: 120, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'cannon',
     cookOffChance: 0.10, cookOffRadius: 3.5, cookOffDamage: 80,
     coaxMG: { name: '14.5公釐 KPV高射重機槍', range: 22, reload: 1.0, dmgInf: 18, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.05, color: '#fb7185' },
-    desc: '2 費主力戰車，440 血、主砲對坦 135 傷還能順手轟步兵，車頂 KPV 重機槍射程 22、對步 18 傷。配合人海一起鋪場壓迫感十足，老毛病一樣：10% 機率殉爆傷到自己人。'
+    desc: '2 費主力戰車，500 血、主砲對坦 135 傷還能順手轟步兵，車頂 KPV 重機槍射程 22、對步 18 傷。傷害不高，定位就是便宜盾牌：頂在人海前面吃火力，配合衝鋒連一起鋪場壓迫感十足。老毛病一樣：10% 機率殉爆傷到自己人，血厚一點也比較有機會活著殉爆。'
   },
   rocket_107: {
     id: 'rocket_107', faction: 'dprk', name: '107mm 游擊火箭砲', cost: 2, count: 2, category: 'artillery',
@@ -2121,9 +2121,9 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
     else state.enemySkillCooldown = getEnemySkillCooldownDuration();
   };
 
-  // 1. 🇺🇸 USA: B-21 Raider Vertical Stealth Bombing Run (7×24 vertical corridor, 4 JDAMs)
+  // 1. 🇺🇸 USA: B-21 Raider Vertical Stealth Bombing Run (10×24 vertical corridor, 4 JDAMs)
   if (faction === 'usa') {
-    if (enemyHQ && rectCircleIntersect(fx - 3.5, fy - 12, 7, 24, enemyHQ.x, enemyHQ.y, enemyHQ.radius + 1.5)) {
+    if (enemyHQ && rectCircleIntersect(fx - 5, fy - 12, 10, 24, enemyHQ.x, enemyHQ.y, enemyHQ.radius + 1.5)) {
       if (side === 'player') { sfx.playRicochet(); showToast('🚫 禁止轟炸敵軍主堡！'); }
       return false;
     }
@@ -2131,14 +2131,14 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
     state.effects.push({ type: 'b21_flyby', side, x: fx, y: fy, timer: 1.3, maxTimer: 1.3 });
     const dir = side === 'player' ? 1 : -1;
     for (let i = 0; i < 4; i++) {
-      const bx = Math.max(4, Math.min(96, fx + (Math.random() - 0.5) * 2.5));
+      const bx = Math.max(4, Math.min(96, fx + (Math.random() - 0.5) * 3.5));
       const by = Math.max(4, Math.min(96, fy + dir * (9 - i * 6)));
       state.delayedStrikes.push({
         type: 'b21_jdam', side, x: bx, y: by, delay: 0.35 + i * 0.16,
-        radius: 3.5, infDmg: 99999, tankDmg: 120, towerDmg: 45
+        radius: 5.0, infDmg: 99999, tankDmg: 110, towerDmg: 45
       });
     }
-    if (side === 'player') showToast('✈️ B-21 突襲者匿蹤轟炸機已沿直向 7×24 走廊投下 4 枚 JDAM！');
+    if (side === 'player') showToast('✈️ B-21 突襲者匿蹤轟炸機已沿直向 10×24 走廊投下 4 枚 JDAM！');
     return true;
   }
 
@@ -2883,7 +2883,7 @@ function updateEnemyAI(dt) {
       for (const u of state.units) {
         if (u.side !== 'player' || u.hp <= 0) continue;
         if (faction === 'usa') {
-          if (playerHQ && rectCircleIntersect(u.x - 3.5, u.y - 12, 7, 24, playerHQ.x, playerHQ.y, playerHQ.radius + 1.5)) continue;
+          if (playerHQ && rectCircleIntersect(u.x - 5, u.y - 12, 10, 24, playerHQ.x, playerHQ.y, playerHQ.radius + 1.5)) continue;
         } else if (faction !== 'eu') {
           if (playerHQ && Math.hypot(u.x - playerHQ.x, u.y - playerHQ.y) < 14 + playerHQ.radius) continue;
         }
@@ -4031,9 +4031,9 @@ function renderDeploymentAndSkillOverlays() {
     const enemyHQ = state.structures.find(s => s.id === 'enemy_hq');
 
     if (state.playerFaction === 'usa') {
-      const boxW = unitDistToPx(7);
+      const boxW = unitDistToPx(10);
       const boxH = unitDistToPx(24);
-      const tooCloseToHQ = enemyHQ && rectCircleIntersect(fx - 3.5, fy - 12, 7, 24, enemyHQ.x, enemyHQ.y, enemyHQ.radius + 1.5);
+      const tooCloseToHQ = enemyHQ && rectCircleIntersect(fx - 5, fy - 12, 10, 24, enemyHQ.x, enemyHQ.y, enemyHQ.radius + 1.5);
 
       ctx.save();
       ctx.fillStyle = tooCloseToHQ ? 'rgba(100, 116, 139, 0.25)' : 'rgba(239, 68, 68, 0.22)';
@@ -4047,7 +4047,7 @@ function renderDeploymentAndSkillOverlays() {
       ctx.fillStyle = tooCloseToHQ ? '#cbd5e1' : '#fef08a';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(tooCloseToHQ ? '🚫 禁轟主堡' : '✈️ B-21 7×24 直向空襲', p.x, p.y);
+      ctx.fillText(tooCloseToHQ ? '🚫 禁轟主堡' : '✈️ B-21 10×24 直向空襲', p.x, p.y);
       ctx.restore();
       return;
     }
