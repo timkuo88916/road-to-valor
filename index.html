@@ -609,7 +609,7 @@
               <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300">重裝合成旅 · 雷射壓制</span>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-snug">
-              1費紅箭-12 合成步兵、ZBD-04A、3費高速APS輕坦 ZTZ-15、PLZ-05、5.0s裝填 ZTZ-99A 與 100式；技能「後勤保障部隊（CD 75s）」。
+              1費紅箭-12 合成步兵、ZBD-04A、3費高速APS輕坦 ZTZ-15、PLZ-05、5.0s裝填 ZTZ-99A 與 100式；技能「後勤保障部隊（CD 42s）」。
             </p>
           </button>
 
@@ -924,9 +924,9 @@ const FACTION_INFO = {
   },
   pla: {
     id: 'pla', coalition: 'axis', flag: '🇨🇳', shortName: '解放軍', name: '中國人民解放軍', badgeColor: 'amber',
-    skillName: '後勤保障部隊', skillIcon: '🚛', skillCd: 75, skillTargetType: 'instant',
-    skillTargetLabel: '即時施放 · 耗 7 補給 · 依防禦塔存亡分三檔增援（CD 75s 全場最久）',
-    skillDesc: '後勤保障部隊一次補齊兩路：雙塔健在時，前方左右各一台 ZBD-04A、防禦塔旁左右各一台 96A（99A 全面削弱版、無複合減傷）；一側塔被摧毀，該側 96A 升級為 99A；雙塔全毀，改召喚兩台 99A 加左右各一組合成步兵。召喚單位駐守防線不主動推進、落地整備 1.0~2.5 秒，冷卻 75 秒全場最久、施放耗 7 點補給，越劣勢越強。'
+    skillName: '後勤保障部隊', skillIcon: '🚛', skillCd: 42, skillTargetType: 'instant',
+    skillTargetLabel: '即時施放 · 耗 5 補給 · 依防禦塔存亡分三檔增援（CD 42s 全場最久）',
+    skillDesc: '後勤保障部隊一次補齊兩路：雙塔健在時，左右各一台 15 式輕坦加一組合成步兵守塔；一側塔被摧毀，該側改補一台 96A（99A 全面削弱版、無複合減傷），另一側維持 15 式；雙塔全毀，改召喚兩台 96A 加左右各一組合成步兵。召喚單位駐守防線不主動推進、落地整備 1.0~2.5 秒，冷卻 42 秒全場最久、施放耗 5 點補給，越劣勢越強。各軍大招開局都要先等一次冷卻讀條才能施放。'
   },
   dprk: {
     id: 'dprk', coalition: 'axis', flag: '🇰🇵', shortName: '朝軍', name: '朝鮮人民軍', badgeColor: 'rose',
@@ -1318,7 +1318,7 @@ const UNIT_DEFS = {
     dmgInf: 0, dmgTank: 220, dmgBldg: 195, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon',
     coaxMG: { name: 'QJC-88式 12.7毫米防空機槍', range: 24, reload: 0.85, dmgInf: 20, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.05, color: '#fbbf24' },
-    desc: '技能「後勤保障部隊」專屬召喚，買不到。99A 的全面削弱版：640 血、主砲對坦 220 傷、裝填 5.8 秒，沒有複合裝甲減傷、也沒有雷射壓制。便宜耐打，專門守塔。'
+    desc: '技能「後勤保障部隊」在防禦塔被摧毀後專屬召喚，買不到。99A 的全面削弱版：640 血、主砲對坦 220 傷、裝填 5.8 秒，沒有複合裝甲減傷、也沒有雷射壓制。便宜耐打，專門守塔。'
   },
   type100: {
     id: 'type100', faction: 'pla', name: '100式次世代戰車', cost: 6, count: 1, category: 'tank', isMBT: true,
@@ -1719,8 +1719,9 @@ function startMatch(chosenFaction = state.playerFaction, chosenDifficulty = stat
   state.enemyManpower = 5.0;
   state.selectedCardIndex = null;
   state.skillSelected = false;
-  state.playerSkillCooldown = 0;
-  state.enemySkillCooldown = 14 + diffCfg.skillExtraDelay;
+  // All commander skills start on cooldown: first cast only after one full charge.
+  state.playerSkillCooldown = FACTION_INFO[state.playerFaction]?.skillCd || 24;
+  state.enemySkillCooldown = getEnemySkillCooldownDuration();
 
   state.units = [];
   state.projectiles = [];
@@ -2220,38 +2221,37 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
     return true;
   }
 
-  // 5. 🇨🇳 PLA: Logistics Support Battalion (instant, CD 75s longest; tier scales with lost towers)
+  // 5. 🇨🇳 PLA: Logistics Support Battalion (instant, CD 42s longest; tier scales with lost towers)
   if (faction === 'pla') {
     const mpKey = side === 'player' ? 'playerManpower' : 'enemyManpower';
-    if (state[mpKey] < 7) {
-      if (side === 'player') showToast('⚡ 後勤保障部隊需要 7 點戰術補給！');
+    if (state[mpKey] < 5) {
+      if (side === 'player') showToast('⚡ 後勤保障部隊需要 5 點戰術補給！');
       return false;
     }
-    state[mpKey] -= 7;
-    setCooldown(75);
+    state[mpKey] -= 5;
+    setCooldown(42);
     sfx.playDeploy();
-    const fwdY = side === 'player' ? 68 : 32;      // ZBD forward, still own half
     const guardY = side === 'player' ? 78 : 22;    // tanks guarding towers/HQ, defensive
     const infY = side === 'player' ? 72 : 28;
     const towerAlive = lane => state.structures.some(st => st.side === side && st.type === 'tower' && st.lane === lane && !st.destroyed);
     const leftAlive = towerAlive('left'), rightAlive = towerAlive('right');
     const lost = (leftAlive ? 0 : 1) + (rightAlive ? 0 : 1);
     if (lost === 2) {
-      // Last line: two 99A + one 1-cost synth infantry squad per lane, no ZBD/96A.
-      spawnSquadOrUnit(side, 'pla', 'ztz99a', LANE_X.left, guardY, 'left', null, { deployTimer: 2.5, guard: true });
-      spawnSquadOrUnit(side, 'pla', 'ztz99a', LANE_X.right, guardY, 'right', null, { deployTimer: 2.5, guard: true });
+      // Last line: two 96A + one 1-cost synth infantry squad per lane.
+      spawnSquadOrUnit(side, 'pla', 'ztz96a', LANE_X.left, guardY, 'left', null, { deployTimer: 2.5, guard: true });
+      spawnSquadOrUnit(side, 'pla', 'ztz96a', LANE_X.right, guardY, 'right', null, { deployTimer: 2.5, guard: true });
       spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X.left, infY, 'left', null, { deployTimer: 1.0, guard: true });
       spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X.right, infY, 'right', null, { deployTimer: 1.0, guard: true });
-      if (side === 'player') showToast('🚛 後勤保障部隊（雙塔全毀）：兩台 99A 加左右各一組合成步兵，死守主堡！');
+      if (side === 'player') showToast('🚛 後勤保障部隊（雙塔全毀）：兩台 96A 加左右各一組合成步兵，死守主堡！');
     } else {
-      spawnSquadOrUnit(side, 'pla', 'zbd04a', LANE_X.left, fwdY, 'left', null, { deployTimer: 2.5, guard: true });
-      spawnSquadOrUnit(side, 'pla', 'zbd04a', LANE_X.right, fwdY, 'right', null, { deployTimer: 2.5, guard: true });
-      // Destroyed side upgrades its 96A to a 99A; intact side keeps 96A.
-      spawnSquadOrUnit(side, 'pla', leftAlive ? 'ztz96a' : 'ztz99a', LANE_X.left, guardY, 'left', null, { deployTimer: 2.5, guard: true });
-      spawnSquadOrUnit(side, 'pla', rightAlive ? 'ztz96a' : 'ztz99a', LANE_X.right, guardY, 'right', null, { deployTimer: 2.5, guard: true });
+      // Intact side gets a ZTZ-15; destroyed-tower side gets a 96A instead.
+      spawnSquadOrUnit(side, 'pla', leftAlive ? 'ztz15' : 'ztz96a', LANE_X.left, guardY, 'left', null, { deployTimer: 2.5, guard: true });
+      spawnSquadOrUnit(side, 'pla', rightAlive ? 'ztz15' : 'ztz96a', LANE_X.right, guardY, 'right', null, { deployTimer: 2.5, guard: true });
+      spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X.left, infY, 'left', null, { deployTimer: 1.0, guard: true });
+      spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X.right, infY, 'right', null, { deployTimer: 1.0, guard: true });
       if (side === 'player') showToast(lost === 1
-        ? '🚛 後勤保障部隊：兩台 ZBD-04A 前出，被毀塔一側補上 99A、另一側 96A 守塔！'
-        : '🚛 後勤保障部隊：左右 ZBD-04A 前出，兩台 96A 守塔！');
+        ? '🚛 後勤保障部隊：被毀塔一側補上 96A、另一側 15 式，左右合成步兵守線！'
+        : '🚛 後勤保障部隊：左右 15 式加合成步兵，補齊兩路防線！');
     }
     state.effects.push({ type: 'emp_zone', x: 50, y: side === 'player' ? 74 : 26, radius: 16, timer: 0.8, maxTimer: 0.8 });
     return true;
