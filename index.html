@@ -1359,11 +1359,11 @@ const UNIT_DEFS = {
   dprk_sof: {
     id: 'dprk_sof', faction: 'dprk', name: '朝鮮特戰滲透隊', cost: 2, count: 3, category: 'infantry',
     roleBadge: '3人自爆拆甲·不打步兵·免疫壓制', classTag: '特戰', classColorHex: '#f43f5e',
-    hp: 340, speed: 10.2, radius: 0.92, range: 4.5, reload: 1.15,
-    immuneSuppression: true, suicide: true, suicideSplashRadius: 3.0, suicideSplashDamage: 80,
-    dmgInf: 0, dmgTank: 240, dmgBldg: 200, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    hp: 150, speed: 9.5, radius: 0.92, range: 4.5, reload: 1.15,
+    immuneSuppression: true, suicide: true, suicideSplashRadius: 3.0, suicideSplashDamage: 60,
+    dmgInf: 0, dmgTank: 220, dmgBldg: 85, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'armor_bldg_first', weaponType: 'melee',
-    desc: '自爆型滲透隊：340 血、移速 10.2 全場最快，3 個人各揹一包炸藥，只能攻擊一次——貼上目標就自爆陣亡。只打坦克、裝甲車、火砲與防禦塔／主堡（對裝甲 240 傷、對建築 200 傷，半徑 3.0 內其他裝甲再吃 80 傷濺射），完全不理步兵：不尋敵步兵、不對步兵自爆，場上只剩步兵就繼續往前找裝甲與建築。步戰車壓制對他們無效。血厚跑得快，但被步兵海圍住打死就什麼都沒了。'
+    desc: '高風險高回報的自爆滲透隊：2 費 3 人、每人只有 150 血、移速 9.5，各揹一包炸藥，只能攻擊一次——貼上目標就自爆陣亡。血薄很容易在貼上前被步兵和機砲打死，什麼都換不到；但只要成功貼上，對裝甲 220 傷、對建築只有 85 傷（半徑 3.0 內其他裝甲再吃 60 傷濺射；三人全貼上重坦共 660 傷、全貼塔也只有 255 傷，拆不了主堡）絕對划算。只打坦克、裝甲車、火砲與防禦塔／主堡，完全不理步兵，步戰車壓制也對他們無效。賭的就是能不能活著衝到目標臉上。'
   },
   chonma2: {
     id: 'chonma2', faction: 'dprk', name: '天馬-2 (M2020)', cost: 6, count: 1, category: 'tank', isMBT: true,
@@ -4876,7 +4876,7 @@ function buildCodexModal(filter = 'all') {
       <div class="font-bold text-sky-300">📜 戰場核心規則與現代裝甲系統說明：</div>
       <div>• <strong>嚴格陣營壁壘與公平補給</strong>：新同盟國（🇺🇸美、🇹🇼台、🇪🇺歐）僅會對陣新軸心國（🇷🇺俄、🇨🇳中、🇰🇵朝）；所有難度皆為 <strong>1.2x 公平補給（1.2 點/秒）</strong>，一局 4 分鐘；防禦塔 950 血、單發 <strong>72 傷（附帶半徑 2.2、20 傷擴散，專清人海）</strong>，主堡 2300 血、單發 <strong>105 傷（附帶半徑 3.0、30 傷擴散）</strong>。</div>
       <div>• <strong>美軍防彈背心與 1 費步兵體系</strong>：美國陸軍遊騎兵班是全遊戲<strong>唯一 2 費基礎步兵</strong>（台、歐、俄、中、朝基礎步兵均為 1 費），且所有美軍步兵皆配備<strong>「防彈背心」（降低來自步兵與火砲的傷害 30%）</strong>。</div>
-      <div>• <strong>步槍打不穿裝甲</strong>：所有步兵步槍對<strong>坦克、運兵車／步兵戰車、火砲、防禦塔與主堡都只造成 1 點傷害</strong>。步兵要反載具、拆塔，靠的是班組裡的火箭筒／飛彈兵（標槍小組維持原傷害，其餘火箭筒小幅下修）；純步槍人海只能清步兵和吃火力，磨不掉載具與塔。朝鮮特戰隊是自爆拆甲定位（340 血、只攻擊一次就陣亡，對裝甲 240 傷、對建築 200 傷），只打坦克、裝甲車、火砲與防禦塔／主堡，完全不攻擊步兵，也不受此限。</div>
+      <div>• <strong>步槍打不穿裝甲</strong>：所有步兵步槍對<strong>坦克、運兵車／步兵戰車、火砲、防禦塔與主堡都只造成 1 點傷害</strong>。步兵要反載具、拆塔，靠的是班組裡的火箭筒／飛彈兵（標槍小組維持原傷害，其餘火箭筒小幅下修）；純步槍人海只能清步兵和吃火力，磨不掉載具與塔。朝鮮特戰隊是高風險高回報的自爆拆甲定位（2 費 3 人、每人只有 150 血容易被打死、只攻擊一次就陣亡，但貼上對裝甲 220 傷、對建築只有 85 傷），只打坦克、裝甲車、火砲與防禦塔／主堡，完全不攻擊步兵，也不受此限。</div>
       <div>• <strong>前線空降規則</strong>：擊毀敵方防禦塔解鎖的「前線空降區」<strong>僅限部署步兵班組</strong>；所有戰車、步戰車與自走砲皆須從後方防禦塔或主堡出擊。<strong>例外：美軍「全球投送」</strong>——開局即開放兩路前線投送圈（中線偏己方），美軍步兵與布雷德利步戰車可直接投送前線，落地需整備（步兵 0.6 秒／布雷德利 1.0 秒，期間無法移動與開火）；美軍坦克與火砲仍須從後方出擊。</div>
       <div>• <strong>主戰坦克主砲與車載機槍分工</strong>：所有主戰坦克（MBT）主砲<strong>不再浪費砲彈射擊步兵</strong>，專注對決敵軍裝甲與防禦建築；近戰反步兵與防空攔截則由<strong>車載同軸 / 遙控 / 高射防空機槍</strong>（射程 22~27、射速 0.4s~1.0s）負責，現在清步兵明顯比以前有感！</div>
       <div>• <strong>APS 主動防禦 vs 頂攻飛彈 vs 獵豹防空車</strong>：戰車 APS 可攔截標槍與拖式 2B 以外的一般反坦飛彈、FPV 無人機與 100mm 低壓砲；<strong>標槍與拖式 2B 頂攻彈頭</strong>可無視所有戰車 APS（標槍更無視 10% 複合裝甲減傷），僅<strong>歐軍獵豹防空車</strong>雷達（每 3.2s 攔一發）可攔截包含頂攻飛彈在內的「所有敵方飛彈」與無人機！</div>
