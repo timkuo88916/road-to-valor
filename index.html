@@ -902,7 +902,7 @@ const FACTION_INFO = {
     id: 'usa', coalition: 'allies', flag: '🇺🇸', shortName: '美軍', name: '美國武裝部隊', badgeColor: 'blue',
     skillName: 'B-21 轟炸', skillIcon: '✈️', skillCd: 25, skillTargetType: 'point',
     skillTargetLabel: '直向帶狀空襲 (10×24)',
-    skillDesc: 'B-21 匿蹤轟炸機從天上畫一條 10×24 的走廊，4 枚 JDAM 依序落下：步兵直接蒸發，戰車火砲吃 110 傷，防禦塔吃 45 傷。走廊加寬，分布較散的敵人也罩得住。冷卻只要 25 秒，是美軍補節奏的關鍵。主堡不給炸，別浪費在那裡。'
+    skillDesc: 'B-21 匿蹤轟炸機從天上畫一條 10×24 的走廊，4 枚 JDAM 依序落下：步兵直接蒸發，戰車火砲吃 200 傷，防禦塔吃 45 傷。走廊加寬，分布較散的敵人也罩得住。冷卻只要 25 秒，是美軍補節奏的關鍵。主堡不給炸，別浪費在那裡。'
   },
   roc: {
     id: 'roc', coalition: 'allies', flag: '🇹🇼', shortName: '國軍', name: '中華民國國軍', badgeColor: 'sky',
@@ -2135,7 +2135,7 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
       const by = Math.max(4, Math.min(96, fy + dir * (9 - i * 6)));
       state.delayedStrikes.push({
         type: 'b21_jdam', side, x: bx, y: by, delay: 0.35 + i * 0.16,
-        radius: 5.0, infDmg: 99999, tankDmg: 110, towerDmg: 45
+        radius: 5.0, infDmg: 99999, tankDmg: 200, towerDmg: 45
       });
     }
     if (side === 'player') showToast('✈️ B-21 突襲者匿蹤轟炸機已沿直向 10×24 走廊投下 4 枚 JDAM！');
