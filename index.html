@@ -1032,7 +1032,7 @@ const UNIT_DEFS = {
   },
   m1a2_sepv3: {
     id: 'm1a2_sepv3', faction: 'usa', name: 'M1A2 SEPv3', cost: 6, count: 1, category: 'tank', isMBT: true,
-    roleBadge: 'APS主力坦', hp: 980, speed: 4.3, radius: 2.35, range: 23, reload: 5.2,
+    roleBadge: 'APS主力坦', hp: 980, speed: 4.3, radius: 2.35, range: 23, reload: 4.8,
     dmgInf: 0, dmgTank: 315, dmgBldg: 260, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon', apsCharges: 1,
     coaxMG: { name: '.50 M2重機槍', range: 24, reload: 0.85, dmgInf: 20, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.05, color: '#fbbf24' },
@@ -1040,7 +1040,7 @@ const UNIT_DEFS = {
   },
   abramsx: {
     id: 'abramsx', faction: 'usa', name: 'AbramsX 次世代', cost: 7, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '雙APS重坦', hp: 1150, speed: 4.5, radius: 2.65, range: 25, reload: 5.2,
+    roleBadge: '雙APS重坦', hp: 1150, speed: 4.5, radius: 2.65, range: 25, reload: 4.7,
     dmgInf: 0, dmgTank: 330, dmgBldg: 275, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon', apsCharges: 2, compositeArmor: 0.10,
     coaxMG: { name: '.50 M2遙控重機槍', range: 27, reload: 0.75, dmgInf: 22, dmgTank: 5, dmgBldg: 0, canTargetInf: true, canTargetTank: true, canTargetBldg: false, priority: 'infantry_first', aaDroneChance: 0.10, color: '#38bdf8' },
@@ -1113,11 +1113,11 @@ cm34: {
   },
   m1a2t: {
     id: 'm1a2t', faction: 'roc', name: 'M1A2T 銳捷戰車', cost: 6, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '國軍裝甲王牌', hp: 941, speed: 4.4, radius: 2.45, range: 24, reload: 5.1,
-    dmgInf: 0, dmgTank: 324, dmgBldg: 286, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '國軍裝甲王牌', hp: 941, speed: 4.4, radius: 2.45, range: 24, reload: 4.8,
+    dmgInf: 0, dmgTank: 310, dmgBldg: 275, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon',
     coaxMG: { name: '.50 M2重機槍', range: 24, reload: 0.85, dmgInf: 20, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.05, color: '#facc15' },
-    desc: '國軍的王牌，941 血、120mm 主砲對坦 324 傷、裝填 5.1 秒，車頂 .50 機槍負責趕步兵。沒有花俏的防護系統，就是硬、就是痛，推線時站在最前面就對了。'
+    desc: '國軍的王牌，941 血、120mm 主砲對坦 310 傷、裝填 4.8 秒，車頂 .50 機槍負責趕步兵。沒有花俏的防護系統，就是硬、就是痛，推線時站在最前面就對了。'
   },
 
   // ==========================================================================
@@ -1272,12 +1272,12 @@ bmp3: {
   },
   t90m: {
     id: 't90m', faction: 'rus', name: 'T-90M「突破」', cost: 6, count: 1, category: 'tank', isMBT: true,
-    roleBadge: '雙防護/8%殉爆', hp: 1000, speed: 4.4, radius: 2.45, range: 23, reload: 5.2,
-    dmgInf: 0, dmgTank: 275, dmgBldg: 250, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
+    roleBadge: '雙防護/8%殉爆', hp: 1000, speed: 4.4, radius: 2.45, range: 23, reload: 4.9,
+    dmgInf: 0, dmgTank: 265, dmgBldg: 250, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
     priority: 'mbt_artillery', weaponType: 'heavy_cannon', eraCharges: 1, apsCharges: 1,
     cookOffChance: 0.08, cookOffRadius: 4.0, cookOffDamage: 120,
     coaxMG: { name: 'Kord 12.7毫米防空機槍', range: 24, reload: 0.85, dmgInf: 22, dmgTank: 0, dmgBldg: 0, canTargetInf: true, canTargetTank: false, canTargetBldg: false, aaDroneChance: 0.05, color: '#ef4444' },
-    desc: '1000 血、6 費俄軍主力，ERA 擋主砲、APS 擋飛彈，雙重保險，主砲對坦 275 傷。跟 T-72 一樣有 8% 殉爆的老毛病，站位別跟友軍擠太近。'
+    desc: '1000 血、6 費俄軍主力，ERA 擋主砲、APS 擋飛彈，雙重保險，主砲對坦 265 傷、裝填 4.9 秒。跟 T-72 一樣有 8% 殉爆的老毛病，站位別跟友軍擠太近。'
   },
 
   // ==========================================================================
