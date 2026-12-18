@@ -561,7 +561,7 @@
               <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-blue-500/25 text-blue-300">防彈背心步兵 · 頂攻標槍</span>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-snug">
-              全球投送：開局即可把步兵與布雷德利投送到前線（落地整備0.6~1.0秒）；2費防彈背心遊騎兵、頂攻標槍、帕拉丁、SEPv3 與 AbramsX；技能「B-21 直向 10×24 轟炸」。
+              全球投送：開局即可把步兵投送到前線（落地直接作戰、免整備；布雷德利等載具照常後方部署）；2費防彈背心遊騎兵、頂攻標槍、帕拉丁、SEPv3 與 AbramsX；技能「B-21 直向 10×24 轟炸」。
             </p>
           </button>
 
@@ -982,7 +982,7 @@ const UNIT_DEFS = {
     bodyArmor: 0.30,
     mixedComponents: ['us_m7_rifle', 'us_m7_rifle', 'us_m7_rifle', 'us_m7_rifle', 'us_at4_soldier'],
     range: 16, reload: 1.4, dmgInf: 40, dmgTank: 1, dmgBldg: 1,
-    desc: '可由美軍全球投送直接空降前線（落地整備 0.6 秒）。美軍唯一的 2 費步兵班，貴是貴了點，但人家穿防彈背心——步兵和砲火打在身上先打七折。4 名 M7 步槍兵（對步 40，步槍打裝甲和塔只有 1 傷）壓陣，1 名 AT-4 專盯坦克，一發 167 傷，打步兵更是直接送走還帶濺射。'
+    desc: '可由美軍全球投送直接空降前線，落地直接作戰、免整備。美軍唯一的 2 費步兵班，貴是貴了點，但人家穿防彈背心——步兵和砲火打在身上先打七折。4 名 M7 步槍兵（對步 40，步槍打裝甲和塔只有 1 傷）壓陣，1 名 AT-4 專盯坦克，一發 167 傷，打步兵更是直接送走還帶濺射。'
   },
   us_m7_rifle: {
     id: 'us_m7_rifle', faction: 'usa', name: '遊騎兵(M7)', cost: 2, count: 1, category: 'infantry',
@@ -1021,7 +1021,7 @@ const UNIT_DEFS = {
       dmgInf: 0, dmgTank: 210, dmgBldg: 150, canTargetInf: false, canTargetTank: true, canTargetBldg: true,
       weaponType: 'missile', projectileKey: 'tow'
     }],
-    desc: '可由美軍全球投送直接空降前線（落地整備 1.0 秒）。25mm 鏈砲掃步兵像割草（對步 54 傷、裝填 0.72 秒），打中的步兵連同周遭半徑 5.5 的同袍一起被壓制 2 秒，射速和移速都被拖慢，冷卻一好還能補一發拖式飛彈（對坦 210 傷）。580 血、只要 3 費，是美軍中盤最穩的萬用牌，缺點就是拖式會被 APS 攔下來。'
+    desc: '布雷德利不能前線投送，照常從後方部署。25mm 鏈砲掃步兵像割草（對步 54 傷、裝填 0.72 秒），打中的步兵連同周遭半徑 5.5 的同袍一起被壓制 2 秒，射速和移速都被拖慢，冷卻一好還能補一發拖式飛彈（對坦 210 傷）。580 血、只要 3 費，是美軍中盤最穩的萬用牌，缺點就是拖式會被 APS 攔下來。'
   },
   m109a7: {
     id: 'm109a7', faction: 'usa', name: 'M109A7 帕拉丁', cost: 4, count: 1, category: 'artillery',
@@ -1975,18 +1975,15 @@ function showToast(msg) {
 // ============================================================================
 // 7. DEPLOYMENT ZONES & SQUAD SPAWNING
 // ============================================================================
-// USA forward projection: from match start, US infantry + Bradley IFV may deploy
-// at forward zones just on their own side of midfield (y=56 player / y=44 enemy),
-// with a short deployment delay (cannot move or fire) after landing.
+// USA forward projection: from match start, US infantry only (Rangers, Javelin)
+// may deploy at forward zones just on their own side of midfield
+// (y=56 player / y=44 enemy), landing ready to fight with no deployment delay.
+// Bradley and all other vehicles deploy from the rear as normal.
 const USA_FORWARD_Y = { player: 56, enemy: 44 };
-const USA_DEPLOY_DELAY = { infantry: 0.6, vehicle: 1.0 };
 function isUsaForwardUnit(faction, unitId) {
   if (faction !== 'usa') return false;
   const d = UNIT_DEFS[unitId];
-  return !!d && (d.category === 'infantry' || unitId === 'm2a4_bradley');
-}
-function usaDeployDelayFor(unitId) {
-  return UNIT_DEFS[unitId]?.category === 'vehicle' ? USA_DEPLOY_DELAY.vehicle : USA_DEPLOY_DELAY.infantry;
+  return !!d && d.category === 'infantry';
 }
 
 function getPlayerDeploymentZones() {
@@ -2375,7 +2372,7 @@ function handleFieldClick(fx, fy) {
     }
     if (zone.usaForward && !isUsaForwardUnit(state.playerFaction, unitId)) {
       sfx.playRicochet();
-      showToast('🚫 美軍前線投送僅限步兵與布雷德利步戰車！坦克/火砲請由後方部署');
+      showToast('🚫 美軍前線投送僅限步兵！布雷德利等載具請由後方部署');
       return;
     }
 
@@ -2387,9 +2384,8 @@ function handleFieldClick(fx, fy) {
     const maxOff = Math.max(1.5, zone.radius - 1.2);
     if (zd > maxOff) { spawnX = zone.x + zdx / zd * maxOff; spawnY = zone.y + zdy / zd * maxOff; }
     if (!zone.infantryOnly && !zone.usaForward && Math.hypot(spawnX - zone.x, spawnY - zone.y) < 3.4) spawnY = zone.y - 3.4;
-    const spawnOptions = zone.usaForward ? { deployTimer: usaDeployDelayFor(unitId) } : {};
-    spawnSquadOrUnit('player', state.playerFaction, unitId, spawnX, spawnY, zone.lane, null, spawnOptions);
-    if (zone.usaForward) showToast(`🪂 美軍前線投送！部署整備 ${spawnOptions.deployTimer.toFixed(1)} 秒（期間無法移動/開火）`);
+    spawnSquadOrUnit('player', state.playerFaction, unitId, spawnX, spawnY, zone.lane, null, {});
+    if (zone.usaForward) showToast('🪂 美軍步兵前線投送！落地直接作戰');
     sfx.playDeploy();
     state.stats.playerDeployed++;
     updateSelectionUI();
@@ -3230,8 +3226,7 @@ function updateEnemyAI(dt) {
     if (canUsaForward && laneContested && Math.random() < Math.max(diffCfg.flankDropChance, 0.65)) {
       const fx = targetLane === 'left' ? LANE_X.left : LANE_X.right;
       state.enemyManpower -= def.cost;
-      spawnSquadOrUnit('enemy', faction, chosenUnitId, fx, USA_FORWARD_Y.enemy, targetLane, null,
-        { deployTimer: usaDeployDelayFor(chosenUnitId) });
+      spawnSquadOrUnit('enemy', faction, chosenUnitId, fx, USA_FORWARD_Y.enemy, targetLane, null, {});
     } else if (canForward && Math.random() < diffCfg.flankDropChance) {
       const fx = targetLane === 'left' ? FORWARD_X.left : FORWARD_X.right;
       state.enemyManpower -= def.cost;
@@ -4284,7 +4279,7 @@ function renderDeploymentAndSkillOverlays() {
       ctx.fillStyle = blockedForVehicle ? '#fca5a5' : (z.usaForward ? '#bfdbfe' : '#fde047');
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(blockedForVehicle ? (z.usaForward ? '僅限步兵/布雷德利' : '僅限步兵')
+      ctx.fillText(blockedForVehicle ? '僅限步兵'
         : (z.usaForward ? '🇺🇸前線投送' : '🪂空降區'), p.x, p.y);
     }
     ctx.restore();
@@ -5157,7 +5152,7 @@ if (fKey === 'rus') deck.push('rus_recon_drone');
       <div>• <strong>嚴格陣營壁壘與公平補給</strong>：新同盟國（🇺🇸美、🇹🇼台、🇪🇺歐）僅會對陣新軸心國（🇷🇺俄、🇨🇳中、🇰🇵朝）；所有難度皆為 <strong>1.2x 公平補給（1.2 點/秒）</strong>，一局 4 分鐘；防禦塔 950 血、單發 <strong>72 傷（附帶半徑 2.2、20 傷擴散，專清人海）</strong>，主堡 2300 血、單發 <strong>105 傷（附帶半徑 3.0、30 傷擴散）</strong>。</div>
       <div>• <strong>美軍防彈背心與 1 費步兵體系</strong>：美國陸軍遊騎兵班是全遊戲<strong>唯一 2 費基礎步兵</strong>（台、歐、俄、中、朝基礎步兵均為 1 費），且所有美軍步兵皆配備<strong>「防彈背心」（降低來自步兵與火砲的傷害 30%）</strong>。</div>
       <div>• <strong>步槍打不穿裝甲</strong>：所有步兵步槍對<strong>坦克、運兵車／步兵戰車、火砲、防禦塔與主堡都只造成 1 點傷害</strong>。步兵要反載具、拆塔，靠的是班組裡的火箭筒／飛彈兵（標槍小組維持原傷害，其餘火箭筒小幅下修）；純步槍人海只能清步兵和吃火力，磨不掉載具與塔。朝鮮特戰隊是高風險高回報的自爆拆甲定位（2 費 3 人、每人只有 150 血容易被打死、只攻擊一次就陣亡，但貼上對裝甲 220 傷、對建築只有 85 傷），只打坦克、裝甲車、火砲與防禦塔／主堡，完全不攻擊步兵，也不受此限。</div>
-      <div>• <strong>前線空降規則</strong>：擊毀敵方防禦塔解鎖的「前線空降區」<strong>僅限部署步兵班組</strong>；所有戰車、步戰車與自走砲皆須從後方防禦塔或主堡出擊。<strong>例外：美軍「全球投送」</strong>——開局即開放兩路前線投送圈（中線偏己方），美軍步兵與布雷德利步戰車可直接投送前線，落地需整備（步兵 0.6 秒／布雷德利 1.0 秒，期間無法移動與開火）；美軍坦克與火砲仍須從後方出擊。</div>
+      <div>• <strong>前線空降規則</strong>：擊毀敵方防禦塔解鎖的「前線空降區」<strong>僅限部署步兵班組</strong>；所有戰車、步戰車與自走砲皆須從後方防禦塔或主堡出擊。<strong>例外：美軍「全球投送」</strong>——開局即開放兩路前線投送圈（中線偏己方），只有美軍步兵（遊騎兵、標槍小組）可直接投送前線，落地直接作戰、免整備；布雷德利步戰車、坦克與火砲照常從後方出擊。</div>
       <div>• <strong>主戰坦克主砲與車載機槍分工</strong>：所有主戰坦克（MBT）主砲<strong>不再浪費砲彈射擊步兵</strong>，專注對決敵軍裝甲與防禦建築；近戰反步兵與防空攔截則由<strong>車載同軸 / 遙控 / 高射防空機槍</strong>（射程 22~27、射速 0.4s~1.0s）負責，現在清步兵明顯比以前有感！</div>
       <div>• <strong>APS 主動防禦 vs 頂攻飛彈 vs 獵豹防空車</strong>：戰車 APS 可攔截標槍與拖式 2B 以外的一般反坦飛彈、FPV 無人機與 100mm 低壓砲；<strong>標槍與拖式 2B 頂攻彈頭</strong>可無視所有戰車 APS（標槍更無視 10% 複合裝甲減傷），僅<strong>歐軍獵豹防空車</strong>雷達（每 3.2s 攔一發）可攔截包含頂攻飛彈在內的「所有敵方飛彈」與無人機！</div>
       <div>• <strong>步兵戰車「壓制」</strong>：布雷德利、雲豹、獵豹、CV9040、BMP-3、ZBD-04A 的機砲打中步兵時，會連同半徑 5.5 內的敵方步兵一起壓制——被壓制的步兵頭上會出現橘色箭頭，<strong>開火速度降低 35%、移動速度降低 30%，持續 2 秒</strong>（持續被掃射就一直刷新，不疊加）。只對步兵有效，載具不受影響，朝鮮特戰滲透隊免疫壓制（自爆型，只打裝甲與建築、不打步兵）。人海被機砲掃過會慢下來，但不再是完全趴著挨打。</div>
