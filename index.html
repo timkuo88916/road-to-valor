@@ -911,7 +911,7 @@ const FACTION_INFO = {
     skillName: '雷霆 2000', skillIcon: '🚀', skillCd: 26, skillTargetType: 'point',
      skillTargetLabel: '指定半徑 8.5 區域轟炸 + 9s 裝甲增益',
  passiveName: '全民防衛動員', passiveIcon: '🪖',
- passiveDesc: '被動小技能：每 20 秒在主堡前召喚 9 名義務役士兵（每人 50 血、對步 14 傷、裝填 1.6 秒、射程 14、無火箭筒，步槍打裝甲與塔只有 1 傷），自動前往兵力較弱的一路，場上義務役上限 18 人（滿員時計時暫停）。防禦塔被摧毀時，立即在塔原址召喚一組義務役並重置 20 秒冷卻，每座塔只觸發一次。',
+ passiveDesc: '被動小技能：每 16 秒在兵力較弱一路的己方防禦塔後方召喚 9 名義務役士兵（每人 60 血、對步 16 傷、裝填 1.6 秒、射程 14、無火箭筒，步槍打裝甲與塔只有 1 傷；該路塔已毀則改在主堡前出生），場上義務役上限 18 人（滿員時計時暫停）。防禦塔被摧毀時，立即在塔原址召喚一組義務役並重置 16 秒冷卻，每座塔只觸發一次。',
     skillDesc: '雷霆 2000 十四發火箭洗地，半徑 8.5 內步兵 155 傷、戰車 78 傷、塔 50 傷；同時全軍主力戰車移速和裝填快 22%，持續 9 秒——炸完正好衝鋒。'
   },
   eu: {
@@ -1074,10 +1074,10 @@ const UNIT_DEFS = {
    roc_conscript: {
 id: 'roc_conscript', faction: 'roc', name: '義務役士兵', cost: 0, count: 9, category: 'infantry',
 roleBadge: '被動召喚·9人弱步槍', classTag: '義務役', classColorHex: '#7dd3fc',
-hp: 50, speed: 7.2, radius: 0.8, range: 14, reload: 1.6,
-dmgInf: 14, dmgTank: 1, dmgBldg: 1, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
+hp: 60, speed: 7.2, radius: 0.8, range: 14, reload: 1.6,
+dmgInf: 16, dmgTank: 1, dmgBldg: 1, canTargetInf: true, canTargetTank: true, canTargetBldg: true,
 priority: 'any', weaponType: 'rifle',
-desc: '被動召喚的義務役：9 人一組、每人只有 50 血、步槍對步 14 傷、裝填 1.6 秒、射程 14，沒有火箭筒，步槍打裝甲與塔只有 1 傷。素質明顯弱於正規步兵，勝在免費、人多，守線清兵、吃火力都好用，拆裝甲別指望他們。'
+desc: '被動召喚的義務役：9 人一組、每人 60 血、步槍對步 16 傷、裝填 1.6 秒、射程 14，沒有火箭筒，步槍打裝甲與塔只有 1 傷。素質弱於正規步兵，勝在免費、人多、從防禦塔後方就近增援，守線清兵、吃火力都好用，拆裝甲別指望他們。'
 },
 cm34: {
     id: 'cm34', faction: 'roc', name: 'CM-34 雲豹', cost: 2, count: 1, category: 'vehicle',
@@ -1501,8 +1501,8 @@ const state = {
    stats: { playerDeployed: 0},
 passiveClock: 0,
 passives: {
-player: { usaVehicleDeaths: 0, usaLastTrigger: -99, rocTimer: 20, rusTimer: 15, dprkTimer: 40, plaAuraTimer: 0},
-enemy: { usaVehicleDeaths: 0, usaLastTrigger: -99, rocTimer: 20, rusTimer: 15, dprkTimer: 40, plaAuraTimer: 0}
+player: { usaVehicleDeaths: 0, usaLastTrigger: -99, rocTimer: 16, rusTimer: 15, dprkTimer: 40, plaAuraTimer: 0},
+enemy: { usaVehicleDeaths: 0, usaLastTrigger: -99, rocTimer: 16, rusTimer: 15, dprkTimer: 40, plaAuraTimer: 0}
 },
 aiTimer: 2.5,
   nextEntityId: 1
@@ -1770,8 +1770,8 @@ function startMatch(chosenFaction = state.playerFaction, chosenDifficulty = stat
    state.stats.playerDeployed = 0;
 state.passiveClock = 0;
 state.passives = {
-player: { usaVehicleDeaths: 0, usaLastTrigger: -99, rocTimer: 20, rusTimer: 15, dprkTimer: 40, plaAuraTimer: 0},
-enemy: { usaVehicleDeaths: 0, usaLastTrigger: -99, rocTimer: 20, rusTimer: 15, dprkTimer: 40, plaAuraTimer: 0}
+player: { usaVehicleDeaths: 0, usaLastTrigger: -99, rocTimer: 16, rusTimer: 15, dprkTimer: 40, plaAuraTimer: 0},
+enemy: { usaVehicleDeaths: 0, usaLastTrigger: -99, rocTimer: 16, rusTimer: 15, dprkTimer: 40, plaAuraTimer: 0}
 };
 state.aiTimer = diffCfg.initialDelay;
 
@@ -2468,9 +2468,14 @@ const alive = state.units.filter(u => u.side === side && u.hp > 0 && u.unitId ==
 if (alive < 18) { // full: timer pauses
 ps.rocTimer -= dt;
 if (ps.rocTimer <= 0) {
-ps.rocTimer = 20;
-const hq = state.structures.find(st => st.side === side && st.type === 'hq' &&!st.destroyed);
-if (hq) spawnRocConscripts(side, hq.x, hq.y + dir * 5, weakerLaneFor(side));
+ps.rocTimer = 16;
+const lane = weakerLaneFor(side);
+// Spawn behind the weaker lane's own tower (still defensive, not a frontline drop)
+// so conscripts reach the line before the fight is already decided.
+const tower = state.structures.find(st => st.side === side && st.type === 'tower' && st.lane === lane && !st.destroyed);
+const hq = state.structures.find(st => st.side === side && st.type === 'hq' && !st.destroyed);
+if (tower) spawnRocConscripts(side, tower.x, tower.y - dir * 4, lane);
+else if (hq) spawnRocConscripts(side, lane === 'left' ? hq.x - 5 : hq.x + 5, hq.y + dir * 5, lane);
 }
 }
 } else if (faction === 'rus') {
@@ -2692,7 +2697,7 @@ function damageStructure(struct, rawDamage) {
      if (struct.type === 'tower' && factionOfSide(struct.side) === 'roc' &&!struct.conscriptTriggered) {
 // ROC mobilization: tower falls -> conscripts at the tower site, cooldown reset (once per tower).
 struct.conscriptTriggered = true;
-state.passives[struct.side].rocTimer = 20;
+state.passives[struct.side].rocTimer = 16;
 spawnRocConscripts(struct.side, struct.x, struct.y, struct.lane);
 }
 if (struct.type === 'hq') {
@@ -5133,7 +5138,7 @@ if (fKey === 'dprk') deck.push('dprk_at_soldier');
       <div>• <strong>APS 主動防禦 vs 頂攻飛彈 vs 獵豹防空車</strong>：戰車 APS 可攔截標槍與拖式 2B 以外的一般反坦飛彈、FPV 無人機與 100mm 低壓砲；<strong>標槍與拖式 2B 頂攻彈頭</strong>可無視所有戰車 APS（標槍更無視 10% 複合裝甲減傷），僅<strong>歐軍獵豹防空車</strong>雷達（每 3.2s 攔一發）可攔截包含頂攻飛彈在內的「所有敵方飛彈」與無人機！</div>
       <div>• <strong>步兵戰車「壓制」</strong>：布雷德利、雲豹、獵豹、CV9040、BMP-3、ZBD-04A 的機砲打中步兵時，會連同半徑 5.5 內的敵方步兵一起壓制——被壓制的步兵頭上會出現橘色箭頭，<strong>開火速度降低 35%、移動速度降低 30%，持續 2 秒</strong>（持續被掃射就一直刷新，不疊加）。只對步兵有效，載具不受影響，朝鮮特戰滲透隊免疫壓制（自爆型，只打裝甲與建築、不打步兵）。人海被機砲掃過會慢下來，但不再是完全趴著挨打。</div>
       <div>• <strong>FPV 無人機規則</strong>：歐軍 FPV 無人機組場內最多同時存在 4 名操作員，<strong>每人放飛 3 次（一組共 6 架）</strong>後自動轉為 HK416 步槍兵推進；FPV 自殺無人機<strong>優先攻擊坦克與火砲</strong>（其次步戰車，最後才打步兵），對坦 95 傷並使戰車<strong>停止移動 1.2 秒（可疊加）</strong>，對步 82 傷＋半徑 3.0、55 傷擴散，且<strong>不會攻擊敵軍主堡</strong>。</div>
-<div>• <strong>六軍被動小技能</strong>（敵我同規則，補給回復全軍平等）：🇺🇸美軍每陣亡 2 台付費載具 +1 補給（可溢出至 11 費、每 15 秒最多 1 次）；🇹🇼國軍每 20 秒主堡前召 9 名弱義務役（上限 18 人），塔被拆時在塔原址立即召一組並重置冷卻；🇪🇺歐軍獵豹／CV9040／凱撒／豹 2 對防禦塔傷害 +15%（不含主堡與 FPV）；🇷🇺俄軍每 15 秒放飛 1 台 60 血偵查機（10 秒自毀），標記最靠近俄軍塔／主堡的敵方載具使其承傷 +9%，俄軍反裝甲武器在其進入射程後優先集火標記目標（步槍機砲不轉火、不跨地圖追），只有獵豹雷達與坦克防空機槍打得到；🇨🇳解放軍半徑 12 內有不同兵種友軍時裝填 +12%（不疊加）；🇰🇵朝鮮每 40 秒召 1 名反坦克兵（對裝甲 75 傷，上限 2 名）。</div>
+<div>• <strong>六軍被動小技能</strong>（敵我同規則，補給回復全軍平等）：🇺🇸美軍每陣亡 2 台付費載具 +1 補給（可溢出至 11 費、每 15 秒最多 1 次）；🇹🇼國軍每 16 秒在弱側路防禦塔後方召 9 名義務役（60 血、對步 16 傷、上限 18 人），塔被拆時在塔原址立即召一組並重置冷卻；🇪🇺歐軍獵豹／CV9040／凱撒／豹 2 對防禦塔傷害 +15%（不含主堡與 FPV）；🇷🇺俄軍每 15 秒放飛 1 台 60 血偵查機（10 秒自毀），標記最靠近俄軍塔／主堡的敵方載具使其承傷 +9%，俄軍反裝甲武器在其進入射程後優先集火標記目標（步槍機砲不轉火、不跨地圖追），只有獵豹雷達與坦克防空機槍打得到；🇨🇳解放軍半徑 12 內有不同兵種友軍時裝填 +12%（不疊加）；🇰🇵朝鮮每 40 秒召 1 名反坦克兵（對裝甲 75 傷，上限 2 名）。</div>
 </div>
     ${keysToRender.map(k => renderFactionSection(k)).join('')}
   `;
