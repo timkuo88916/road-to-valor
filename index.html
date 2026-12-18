@@ -927,7 +927,7 @@ const FACTION_INFO = {
     skillName: '口徑飛彈', skillIcon: '🎯', skillCd: 26, skillTargetType: 'lock',
      skillTargetLabel: '單體精準鎖定（戰車/火砲/防禦塔）',
  passiveName: '偵查無人機', passiveIcon: '🛰️',
- passiveDesc: '被動小技能：每 15 秒在主堡召喚 1 台偵查無人機（60 血、不可攻擊、10 秒後自毀），自動飛向最靠近我方防禦塔或主堡的敵方載具（坦克、步戰車、火砲優先）盤旋標記；被標記目標承受傷害 +9%，無人機被擊落或自毀後標記消失。只有防空火力（獵豹雷達、坦克防空機槍）打得到它，普通步槍與主砲打不到。',
+ passiveDesc: '被動小技能：每 15 秒在主堡召喚 1 台偵查無人機（60 血、不可攻擊、10 秒後自毀），自動飛向最靠近我方防禦塔或主堡的敵方載具（坦克、步戰車、火砲優先）盤旋標記；被標記目標承受傷害 +9%，且俄軍對裝甲有實質傷害的武器（RPG-7、短號、坦克主砲、BMP-3 的 100mm 砲）在標記目標進入射程後會優先集火它；步槍與機砲不放棄步兵目標，也不會跨地圖追標記。無人機被擊落或自毀後標記消失。只有防空火力（獵豹雷達、坦克防空機槍）打得到它，普通步槍與主砲打不到。',
     skillDesc: '口徑飛彈點名一個目標：戰車火砲直接吃 540 傷，防禦塔吃 300 傷，旁邊 4 格內的步兵還要陪葬 120 傷。專治各種不服的王牌單位。'
   },
   pla: {
@@ -1229,7 +1229,7 @@ hp: 60, speed: 13, radius: 0.8, range: 0, reload: 999,
 dmgInf: 0, dmgTank: 0, dmgBldg: 0, canTargetInf: false, canTargetTank: false, canTargetBldg: false,
 isReconDrone: true, reconLifetime: 10, reconMarkBonus: 0.09,
 priority: 'any', weaponType: 'recon',
-desc: '被動每 15 秒從主堡放飛一台：60 血、不可攻擊、10 秒後自毀。自動飛向最靠近俄軍防禦塔或主堡的敵方載具（坦克、步戰車、火砲優先）盤旋標記，被標記目標承受傷害 +9%。只有防空火力（獵豹雷達、坦克防空機槍）打得到它，普通步槍與主砲打不到；被擊落或自毀後標記立即消失。'
+desc: '被動每 15 秒從主堡放飛一台：60 血、不可攻擊、10 秒後自毀。自動飛向最靠近俄軍防禦塔或主堡的敵方載具（坦克、步戰車、火砲優先）盤旋標記，被標記目標承受傷害 +9%，俄軍反裝甲武器（RPG-7、短號、坦克主砲、BMP-3 100mm 砲）在其進入射程後優先集火標記目標，步槍與機砲照常打步兵、不跨地圖追標記。只有防空火力（獵豹雷達、坦克防空機槍）打得到它，普通步槍與主砲打不到；被擊落或自毀後標記立即消失。'
 },
 bmp3: {
     id: 'bmp3', faction: 'rus', name: 'BMP-3 步兵戰車', cost: 3, count: 1, category: 'vehicle',
@@ -2539,7 +2539,7 @@ goalX = target.x + Math.cos(orbit) * 3.2;
 goalY = target.y + Math.sin(orbit) * 3.2;
 // Mark only once actually overhead (within 7), refresh while alive.
 if (Math.hypot(target.x - unit.x, target.y - unit.y) <= 7) {
-if (!(target.reconMarkTimer > 0)) addFloatingText(target.x, target.y - 3.2, '🛰️ 被偵查標記 +7% 承傷', '#fca5a5', 11);
+if (!(target.reconMarkTimer > 0)) addFloatingText(target.x, target.y - 3.2, '🛰️ 被偵查標記 +9% 承傷·俄軍集火', '#fca5a5', 11);
 target.reconMarkTimer = 0.3;
 }
 } else {
@@ -2747,11 +2747,26 @@ function findBestTargetForSpec(unit, wSpec) {
   const maxR = wSpec.range || 0;
   if (maxR <= 0) return null;
 
+  let bestTier0 = null, bestTier0Dist = Infinity;
   let bestTier1 = null, bestTier1Dist = Infinity;
   let bestTier2 = null, bestTier2Dist = Infinity;
   let bestTier3 = null, bestTier3Dist = Infinity;
 
+  // Russian recon focus fire: only weapons with substantive anti-armor damage
+  // (>=50 vs tanks) switch to the marked vehicle, and only once it is already
+  // inside weapon range (candidates here are range-filtered). Rifles (1 dmg vs
+  // armor) and autocannons keep shooting infantry; nobody chases across the map.
+  const reconFocusFire = unit.def.faction === 'rus' &&
+    ((wSpec.dmgVsTank !== undefined ? wSpec.dmgVsTank : (wSpec.dmgTank || 0)) >= 50);
+
   const evaluateCandidate = (entity, isStructure, dist) => {
+    if (reconFocusFire && !isStructure && entity.reconMarkTimer > 0) {
+      if (dist < bestTier0Dist) {
+        bestTier0Dist = dist;
+        bestTier0 = { entity, isStructure, dist };
+      }
+      return;
+    }
     const tier = getTargetPriorityTier(wSpec.priority, entity, isStructure);
     if (tier === 1 && dist < bestTier1Dist) {
       bestTier1Dist = dist;
@@ -2797,7 +2812,7 @@ function findBestTargetForSpec(unit, wSpec) {
     evaluateCandidate(struct, true, dist);
   }
 
-  return bestTier1 || bestTier2 || bestTier3;
+  return bestTier0 || bestTier1 || bestTier2 || bestTier3;
 }
 
 function findBestCoaxTarget(unit, coaxSpec) {
@@ -5118,7 +5133,7 @@ if (fKey === 'dprk') deck.push('dprk_at_soldier');
       <div>• <strong>APS 主動防禦 vs 頂攻飛彈 vs 獵豹防空車</strong>：戰車 APS 可攔截標槍與拖式 2B 以外的一般反坦飛彈、FPV 無人機與 100mm 低壓砲；<strong>標槍與拖式 2B 頂攻彈頭</strong>可無視所有戰車 APS（標槍更無視 10% 複合裝甲減傷），僅<strong>歐軍獵豹防空車</strong>雷達（每 3.2s 攔一發）可攔截包含頂攻飛彈在內的「所有敵方飛彈」與無人機！</div>
       <div>• <strong>步兵戰車「壓制」</strong>：布雷德利、雲豹、獵豹、CV9040、BMP-3、ZBD-04A 的機砲打中步兵時，會連同半徑 5.5 內的敵方步兵一起壓制——被壓制的步兵頭上會出現橘色箭頭，<strong>開火速度降低 35%、移動速度降低 30%，持續 2 秒</strong>（持續被掃射就一直刷新，不疊加）。只對步兵有效，載具不受影響，朝鮮特戰滲透隊免疫壓制（自爆型，只打裝甲與建築、不打步兵）。人海被機砲掃過會慢下來，但不再是完全趴著挨打。</div>
       <div>• <strong>FPV 無人機規則</strong>：歐軍 FPV 無人機組場內最多同時存在 4 名操作員，<strong>每人放飛 3 次（一組共 6 架）</strong>後自動轉為 HK416 步槍兵推進；FPV 自殺無人機<strong>優先攻擊坦克與火砲</strong>（其次步戰車，最後才打步兵），對坦 95 傷並使戰車<strong>停止移動 1.2 秒（可疊加）</strong>，對步 82 傷＋半徑 3.0、55 傷擴散，且<strong>不會攻擊敵軍主堡</strong>。</div>
-<div>• <strong>六軍被動小技能</strong>（敵我同規則，補給回復全軍平等）：🇺🇸美軍每陣亡 2 台付費載具 +1 補給（可溢出至 11 費、每 15 秒最多 1 次）；🇹🇼國軍每 20 秒主堡前召 9 名弱義務役（上限 18 人），塔被拆時在塔原址立即召一組並重置冷卻；🇪🇺歐軍獵豹／CV9040／凱撒／豹 2 對防禦塔傷害 +15%（不含主堡與 FPV）；🇷🇺俄軍每 15 秒放飛 1 台 60 血偵查機（10 秒自毀），標記最靠近俄軍塔／主堡的敵方載具使其承傷 +9%，只有獵豹雷達與坦克防空機槍打得到；🇨🇳解放軍半徑 12 內有不同兵種友軍時裝填 +12%（不疊加）；🇰🇵朝鮮每 40 秒召 1 名反坦克兵（對裝甲 75 傷，上限 2 名）。</div>
+<div>• <strong>六軍被動小技能</strong>（敵我同規則，補給回復全軍平等）：🇺🇸美軍每陣亡 2 台付費載具 +1 補給（可溢出至 11 費、每 15 秒最多 1 次）；🇹🇼國軍每 20 秒主堡前召 9 名弱義務役（上限 18 人），塔被拆時在塔原址立即召一組並重置冷卻；🇪🇺歐軍獵豹／CV9040／凱撒／豹 2 對防禦塔傷害 +15%（不含主堡與 FPV）；🇷🇺俄軍每 15 秒放飛 1 台 60 血偵查機（10 秒自毀），標記最靠近俄軍塔／主堡的敵方載具使其承傷 +9%，俄軍反裝甲武器在其進入射程後優先集火標記目標（步槍機砲不轉火、不跨地圖追），只有獵豹雷達與坦克防空機槍打得到；🇨🇳解放軍半徑 12 內有不同兵種友軍時裝填 +12%（不疊加）；🇰🇵朝鮮每 40 秒召 1 名反坦克兵（對裝甲 75 傷，上限 2 名）。</div>
 </div>
     ${keysToRender.map(k => renderFactionSection(k)).join('')}
   `;
