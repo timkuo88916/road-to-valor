@@ -609,7 +609,7 @@
               <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300">重裝合成旅 · 雷射壓制</span>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-snug">
-              1費紅箭-12 合成步兵、3費 ZBD-04A 步戰、3費高速APS輕坦 ZTZ-15、PLZ-05、5.0s裝填 ZTZ-99A 與 7費100式；技能「後勤保障部隊（CD 36s，坦克進攻步兵守家）」。
+              1費紅箭-12 合成步兵、3費 ZBD-04A 步戰、3費高速APS輕坦 ZTZ-15、PLZ-05、5.0s裝填 ZTZ-99A 與 7費100式；技能「後勤保障部隊（CD 36s，坦克步兵一起推進）」。
             </p>
           </button>
 
@@ -933,10 +933,10 @@ const FACTION_INFO = {
   pla: {
     id: 'pla', coalition: 'axis', flag: '🇨🇳', shortName: '解放軍', name: '中國人民解放軍', badgeColor: 'amber',
     skillName: '後勤保障部隊', skillIcon: '🚛', skillCd: 36, skillTargetType: 'instant',
-     skillTargetLabel: '即時施放 · 耗 4 補給 · 坦克進攻+步兵守家（CD 36s 全場最久）',
+     skillTargetLabel: '即時施放 · 耗 4 補給 · 坦克+步槍兵推進（CD 36s 全場最久）',
  passiveName: '體系協同', passiveIcon: '🧩',
  passiveDesc: '被動小技能：解放軍單位半徑 12 內有不同兵種的友軍（步兵／載具／坦克／火砲互為不同）時，裝填速度 +12%，不疊加。單獨衝鋒沒加成，步坦砲搭配才有，抱團同時也怕範圍技能懲罰。',
-    skillDesc: '後勤保障部隊一次補齊兩路：左右各一台 15 式輕坦主動往前進攻，左右各一組合成步兵駐守防線守家。哪一側防禦塔被摧毀，該側改在防禦塔原址直接召喚 15 式與合成步兵一起往前反攻；雙塔全毀就兩路都在塔址召喚反攻。落地整備 1.0~1.5 秒，冷卻 36 秒全場最久、施放耗 4 點補給。各軍大招開局都要先等一次冷卻讀條才能施放。'
+    skillDesc: '後勤保障部隊一次補齊兩路：左右各一台 15 式輕坦加一組 5 名步槍兵（沒有紅箭-12），步坦一起往前推進、不再守家。哪一側防禦塔被摧毀，該側改在防禦塔原址直接召喚 15 式與步槍兵一起往前反攻；雙塔全毀就兩路都在塔址召喚反攻。落地整備 1.0~1.5 秒，冷卻 36 秒全場最久、施放耗 4 點補給。各軍大招開局都要先等一次冷卻讀條才能施放。'
   },
   dprk: {
     id: 'dprk', coalition: 'axis', flag: '🇰🇵', shortName: '朝軍', name: '朝鮮人民軍', badgeColor: 'rose',
@@ -1289,6 +1289,13 @@ bmp3: {
     mixedComponents: ['pla_qbz191', 'pla_qbz191', 'pla_qbz191', 'pla_qbz191', 'pla_hj12'],
     range: 15, reload: 1.45, dmgInf: 24, dmgTank: 1, dmgBldg: 1,
     desc: '1 費 5 人合成步兵，102 血比同行厚一點。4 名 191 步槍兵加 1 名紅箭-12 飛彈兵（對坦 116 傷、對步戰車/火砲 136 傷），便宜、耐打、反坦不弱，解放軍的標準開局。'
+  },
+  pla_skill_inf: {
+    id: 'pla_skill_inf', faction: 'pla', name: '後勤步兵班', cost: 1, count: 5, category: 'infantry',
+    roleBadge: '5步槍兵', hp: 102, speed: 7.8, radius: 0.86,
+    mixedComponents: ['pla_qbz191', 'pla_qbz191', 'pla_qbz191', 'pla_qbz191', 'pla_qbz191'],
+    range: 15, reload: 1.45, dmgInf: 24, dmgTank: 1, dmgBldg: 1,
+    desc: '後勤保障部隊召喚的步兵班，5 名 191 步槍兵、沒有紅箭-12，跟著 15 式輕坦一起往前推進。'
   },
   pla_qbz191: {
     id: 'pla_qbz191', faction: 'pla', name: '合成兵(191)', cost: 1, count: 1, category: 'infantry',
@@ -2256,7 +2263,7 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
     return true;
   }
 
-  // 5. 🇨🇳 PLA: Logistics Support Battalion (instant, CD 36s longest; tanks attack, infantry guard)
+  // 5. 🇨🇳 PLA: Logistics Support Battalion (instant, CD 36s longest; tanks + riflemen push together)
   if (faction === 'pla') {
     const mpKey = side === 'player' ? 'playerManpower' : 'enemyManpower';
     if (state[mpKey] < 4) {
@@ -2267,7 +2274,7 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
     setCooldown(36);
     sfx.playDeploy();
     const tankY = side === 'player' ? 70 : 30;   // attacking tanks start behind guard line, push forward
-    const infY = side === 'player' ? 72 : 28;    // guard infantry hold the home line
+    const infY = side === 'player' ? 72 : 28;    // riflemen spawn behind the tank and push with it
     const towerY = side === 'player' ? 84 : 16;  // destroyed-tower spawn point
     const towerAlive = lane => state.structures.some(st => st.side === side && st.type === 'tower' && st.lane === lane && !st.destroyed);
     const leftAlive = towerAlive('left'), rightAlive = towerAlive('right');
@@ -2275,20 +2282,20 @@ function executeCommanderSkill(side, faction, fx, fy, lockedTarget = null) {
     for (const lane of ['left', 'right']) {
       const alive = lane === 'left' ? leftAlive : rightAlive;
       if (alive) {
-        // Intact lane: ZTZ-15 attacks, synth infantry guards home.
+        // Intact lane: ZTZ-15 + rifleman squad push together.
         spawnSquadOrUnit(side, 'pla', 'ztz15', LANE_X[lane], tankY, lane, null, { deployTimer: 1.5 });
-        spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X[lane], infY, lane, null, { deployTimer: 1.0, guard: true });
+        spawnSquadOrUnit(side, 'pla', 'pla_skill_inf', LANE_X[lane], infY, lane, null, { deployTimer: 1.0 });
       } else {
-        // Destroyed lane: ZTZ-15 + synth infantry spawn at the tower site and counterattack.
+        // Destroyed lane: ZTZ-15 + rifleman squad spawn at the tower site and counterattack.
         spawnSquadOrUnit(side, 'pla', 'ztz15', LANE_X[lane], towerY, lane, null, { deployTimer: 1.5 });
-        spawnSquadOrUnit(side, 'pla', 'pla_synth_inf', LANE_X[lane], towerY + (side === 'player' ? -4 : 4), lane, null, { deployTimer: 1.0 });
+        spawnSquadOrUnit(side, 'pla', 'pla_skill_inf', LANE_X[lane], towerY + (side === 'player' ? -4 : 4), lane, null, { deployTimer: 1.0 });
       }
     }
     if (side === 'player') showToast(lost === 2
-      ? '🚛 後勤保障部隊（雙塔全毀）：左右塔址各召 15 式加合成步兵，全面反攻！'
+      ? '🚛 後勤保障部隊（雙塔全毀）：左右塔址各召 15 式加步槍兵，全面反攻！'
       : lost === 1
-        ? '🚛 後勤保障部隊：被毀塔一側在塔址召 15 式加步兵反攻，另一側坦克進攻、步兵守家！'
-        : '🚛 後勤保障部隊：左右 15 式主動進攻，合成步兵守家！');
+        ? '🚛 後勤保障部隊：被毀塔一側在塔址召 15 式加步槍兵反攻，另一側坦克步兵一起推進！'
+        : '🚛 後勤保障部隊：左右 15 式加步槍兵一起往前推進！');
     state.effects.push({ type: 'emp_zone', x: 50, y: side === 'player' ? 70 : 30, radius: 16, timer: 0.8, maxTimer: 0.8 });
     return true;
   }
